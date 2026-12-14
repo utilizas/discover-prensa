@@ -1,0 +1,224 @@
+# Candidatos de feeds (varias URL alternativas por feed); tools/check_feeds.py elige la que funciona
+# section: estatal | internacional | tecnologia | ia | ciencia
+- {id: elpais, name: El País, home: "https://elpais.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"]},
+    {section: internacional, urls: ["https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada"]},
+    {section: tecnologia, urls: ["https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada"]},
+    {section: ciencia, urls: ["https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada"]}]}
+- {id: eldiario, name: elDiario.es, home: "https://www.eldiario.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.eldiario.es/rss/politica/", "https://www.eldiario.es/rss/"]},
+    {section: internacional, urls: ["https://www.eldiario.es/rss/internacional/"]},
+    {section: tecnologia, urls: ["https://www.eldiario.es/rss/tecnologia/"]},
+    {section: ciencia, urls: ["https://www.eldiario.es/rss/ciencia/"]}]}
+- {id: elmundo, name: El Mundo, home: "https://www.elmundo.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml", "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"]},
+    {section: internacional, urls: ["https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml"]},
+    {section: ciencia, urls: ["https://e00-elmundo.uecdn.es/elmundo/rss/ciencia.xml", "https://e00-elmundo.uecdn.es/elmundo/rss/ciencia-y-salud.xml"]}]}
+- {id: abc, name: ABC, home: "https://www.abc.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.abc.es/rss/2.0/espana/", "https://www.abc.es/rss/2.0/portada/"]},
+    {section: internacional, urls: ["https://www.abc.es/rss/2.0/internacional/"]},
+    {section: tecnologia, urls: ["https://www.abc.es/rss/2.0/tecnologia/"]},
+    {section: ciencia, urls: ["https://www.abc.es/rss/2.0/ciencia/"]}]}
+- {id: lavanguardia, name: La Vanguardia, home: "https://www.lavanguardia.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.lavanguardia.com/rss/politica.xml", "https://www.lavanguardia.com/rss/home.xml", "https://www.lavanguardia.com/feeds/rss/home"]},
+    {section: internacional, urls: ["https://www.lavanguardia.com/rss/internacional.xml"]},
+    {section: tecnologia, urls: ["https://www.lavanguardia.com/rss/tecnologia.xml"]},
+    {section: ciencia, urls: ["https://www.lavanguardia.com/rss/ciencia.xml"]}]}
+- {id: elperiodico, name: El Periódico, home: "https://www.elperiodico.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.elperiodico.com/es/rss/politica/rss.xml", "https://www.elperiodico.com/es/rss/rss_portada.xml", "https://www.elperiodico.com/es/rss/portada_rss.shtml"]},
+    {section: internacional, urls: ["https://www.elperiodico.com/es/rss/internacional/rss.xml"]}]}
+- {id: publico, name: Público, home: "https://www.publico.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.publico.es/rss/politica", "https://www.publico.es/rss/"]},
+    {section: internacional, urls: ["https://www.publico.es/rss/internacional"]}]}
+- {id: infolibre, name: infoLibre, home: "https://www.infolibre.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.infolibre.es/rss/"]}]}
+- {id: elconfidencial, name: El Confidencial, home: "https://www.elconfidencial.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://rss.elconfidencial.com/espana/"]},
+    {section: internacional, urls: ["https://rss.elconfidencial.com/mundo/"]},
+    {section: tecnologia, urls: ["https://rss.elconfidencial.com/tecnologia/"]}]}
+- {id: 20minutos, name: 20 Minutos, home: "https://www.20minutos.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.20minutos.es/rss/nacional/", "https://www.20minutos.es/rss/"]},
+    {section: internacional, urls: ["https://www.20minutos.es/rss/internacional/"]},
+    {section: tecnologia, urls: ["https://www.20minutos.es/rss/tecnologia/"]}]}
+- {id: elespanol, name: El Español, home: "https://www.elespanol.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.elespanol.com/rss/espana/", "https://www.elespanol.com/rss/"]}]}
+- {id: larazon, name: La Razón, home: "https://www.larazon.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.larazon.es/rss/espana.xml", "https://www.larazon.es/rss/portada.xml"]}]}
+- {id: vozgalicia, name: La Voz de Galicia, home: "https://www.lavozdegalicia.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.lavozdegalicia.es/espana/index.xml", "https://www.lavozdegalicia.es/index.xml"]}]}
+- {id: ideal, name: Ideal (Granada), home: "https://www.ideal.es/granada/", lang: es, local: true, feeds: [
+    {section: estatal, urls: ["https://www.ideal.es/rss/2.0/?section=granada", "https://www.ideal.es/rss/2.0/portada"]}]}
+- {id: granadahoy, name: Granada Hoy, home: "https://www.granadahoy.com", lang: es, local: true, feeds: [
+    {section: estatal, urls: ["https://www.granadahoy.com/rss/granada/", "https://www.granadahoy.com/rss/"]}]}
+- {id: ahoragranada, name: Ahora Granada, home: "https://www.ahoragranada.com", lang: es, local: true, feeds: [
+    {section: estatal, urls: ["https://www.ahoragranada.com/feed/"]}]}
+- {id: elsalto, name: El Salto, home: "https://www.elsaltodiario.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.elsaltodiario.com/general/feed", "https://www.elsaltodiario.com/feed"]}]}
+- {id: ctxt, name: CTXT, home: "https://ctxt.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://ctxt.es/es/rss", "https://ctxt.es/rss"]}]}
+- {id: lamarea, name: La Marea, home: "https://www.lamarea.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.lamarea.com/feed/"]}]}
+- {id: newtral, name: Newtral, home: "https://www.newtral.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.newtral.es/feed/"]}]}
+- {id: maldita, name: Maldita.es, home: "https://maldita.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://maldita.es/feed/", "https://maldita.es/rss"]}]}
+- {id: europapress, name: Europa Press, home: "https://www.europapress.es", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.europapress.es/rss/rss.aspx?ch=00066", "https://www.europapress.es/rss/rss.aspx"]},
+    {section: internacional, urls: ["https://www.europapress.es/rss/rss.aspx?ch=00069"]}]}
+- {id: efe, name: Agencia EFE, home: "https://efe.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://efe.com/espana/feed/", "https://efe.com/feed/"]},
+    {section: internacional, urls: ["https://efe.com/mundo/feed/"]}]}
+- {id: elindependiente, name: El Independiente, home: "https://www.elindependiente.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.elindependiente.com/feed/"]}]}
+- {id: elcorreo, name: El Correo, home: "https://www.elcorreo.com", lang: es, feeds: [
+    {section: estatal, urls: ["https://www.elcorreo.com/rss/2.0/?section=politica", "https://www.elcorreo.com/rss/2.0/portada"]}]}
+- {id: bbcmundo, name: BBC Mundo, home: "https://www.bbc.com/mundo", lang: es, feeds: [
+    {section: internacional, urls: ["https://feeds.bbci.co.uk/mundo/rss.xml", "https://www.bbc.com/mundo/index.xml"]}]}
+- {id: ordenmundial, name: El Orden Mundial, home: "https://elordenmundial.com", lang: es, feeds: [
+    {section: internacional, urls: ["https://elordenmundial.com/feed/"]}]}
+# ---------- Internacional (otros idiomas)
+- {id: guardian, name: The Guardian, home: "https://www.theguardian.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.theguardian.com/world/rss"]},
+    {section: tecnologia, urls: ["https://www.theguardian.com/technology/rss"]},
+    {section: ciencia, urls: ["https://www.theguardian.com/science/rss"]}]}
+- {id: bbc, name: BBC News, home: "https://www.bbc.com/news", lang: en, feeds: [
+    {section: internacional, urls: ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
+    {section: tecnologia, urls: ["https://feeds.bbci.co.uk/news/technology/rss.xml"]},
+    {section: ciencia, urls: ["https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"]}]}
+- {id: nyt, name: The New York Times, home: "https://www.nytimes.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://rss.nytimes.com/services/xml/rss/nyt/World.xml"]},
+    {section: tecnologia, urls: ["https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"]},
+    {section: ciencia, urls: ["https://rss.nytimes.com/services/xml/rss/nyt/Science.xml"]}]}
+- {id: wapo, name: The Washington Post, home: "https://www.washingtonpost.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://feeds.washingtonpost.com/rss/world"]}]}
+- {id: aljazeera, name: Al Jazeera, home: "https://www.aljazeera.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.aljazeera.com/xml/rss/all.xml"]}]}
+- {id: npr, name: NPR, home: "https://www.npr.org", lang: en, feeds: [
+    {section: internacional, urls: ["https://feeds.npr.org/1004/rss.xml"]}]}
+- {id: economist, name: The Economist, home: "https://www.economist.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.economist.com/international/rss.xml", "https://www.economist.com/the-world-this-week/rss.xml"]}]}
+- {id: foreignaffairs, name: Foreign Affairs, home: "https://www.foreignaffairs.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.foreignaffairs.com/rss.xml"]}]}
+- {id: politicoeu, name: Politico Europe, home: "https://www.politico.eu", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.politico.eu/feed/"]}]}
+- {id: ft, name: Financial Times, home: "https://www.ft.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.ft.com/world?format=rss"]}]}
+- {id: independent, name: The Independent, home: "https://www.independent.co.uk", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.independent.co.uk/news/world/rss"]}]}
+- {id: propublica, name: ProPublica, home: "https://www.propublica.org", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.propublica.org/feeds/propublica/main"]}]}
+- {id: intercept, name: The Intercept, home: "https://theintercept.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://theintercept.com/feed/?lang=en"]}]}
+- {id: conversation, name: The Conversation, home: "https://theconversation.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://theconversation.com/global/articles.atom"]}]}
+- {id: scmp, name: South China Morning Post, home: "https://www.scmp.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.scmp.com/rss/91/feed"]}]}
+- {id: thehindu, name: The Hindu, home: "https://www.thehindu.com", lang: en, feeds: [
+    {section: internacional, urls: ["https://www.thehindu.com/news/international/feeder/default.rss"]}]}
+- {id: lemonde, name: Le Monde, home: "https://www.lemonde.fr", lang: fr, feeds: [
+    {section: internacional, urls: ["https://www.lemonde.fr/international/rss_full.xml"]},
+    {section: tecnologia, urls: ["https://www.lemonde.fr/pixels/rss_full.xml"]},
+    {section: ciencia, urls: ["https://www.lemonde.fr/sciences/rss_full.xml"]}]}
+- {id: liberation, name: Libération, home: "https://www.liberation.fr", lang: fr, feeds: [
+    {section: internacional, urls: ["https://www.liberation.fr/arc/outboundfeeds/rss-all/category/international/?outputType=xml", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"]}]}
+- {id: lefigaro, name: Le Figaro, home: "https://www.lefigaro.fr", lang: fr, feeds: [
+    {section: internacional, urls: ["https://www.lefigaro.fr/rss/figaro_international.xml"]}]}
+- {id: lacroix, name: La Croix, home: "https://www.la-croix.com", lang: fr, feeds: [
+    {section: internacional, urls: ["https://www.la-croix.com/feeds/rss/monde.xml", "https://www.la-croix.com/RSS/WMON-EUR"]}]}
+- {id: spiegel, name: Der Spiegel, home: "https://www.spiegel.de", lang: de, feeds: [
+    {section: internacional, urls: ["https://www.spiegel.de/ausland/index.rss"]},
+    {section: tecnologia, urls: ["https://www.spiegel.de/netzwelt/index.rss"]},
+    {section: ciencia, urls: ["https://www.spiegel.de/wissenschaft/index.rss"]}]}
+- {id: faz, name: Frankfurter Allgemeine, home: "https://www.faz.net", lang: de, feeds: [
+    {section: internacional, urls: ["https://www.faz.net/rss/aktuell/politik/ausland/"]}]}
+- {id: sz, name: Süddeutsche Zeitung, home: "https://www.sueddeutsche.de", lang: de, feeds: [
+    {section: internacional, urls: ["https://rss.sueddeutsche.de/rss/Politik"]}]}
+- {id: zeit, name: Die Zeit, home: "https://www.zeit.de", lang: de, feeds: [
+    {section: internacional, urls: ["https://newsfeed.zeit.de/politik/ausland/index", "https://newsfeed.zeit.de/politik/index"]}]}
+- {id: nzz, name: NZZ, home: "https://www.nzz.ch", lang: de, feeds: [
+    {section: internacional, urls: ["https://www.nzz.ch/international.rss"]}]}
+- {id: corriere, name: Corriere della Sera, home: "https://www.corriere.it", lang: it, feeds: [
+    {section: internacional, urls: ["https://xml2.corriereobjects.it/rss/esteri.xml"]}]}
+- {id: repubblica, name: La Repubblica, home: "https://www.repubblica.it", lang: it, feeds: [
+    {section: internacional, urls: ["https://www.repubblica.it/rss/esteri/rss2.0.xml"]}]}
+- {id: dn, name: Diário de Notícias, home: "https://www.dn.pt", lang: pt, feeds: [
+    {section: internacional, urls: ["https://www.dn.pt/rss/internacional.xml", "https://www.dn.pt/rss"]}]}
+# ---------- Tecnología
+- {id: mittr, name: MIT Technology Review, home: "https://www.technologyreview.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://www.technologyreview.com/feed/"]},
+    {section: ia, urls: ["https://www.technologyreview.com/topic/artificial-intelligence/feed"]}]}
+- {id: wired, name: Wired, home: "https://www.wired.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://www.wired.com/feed/rss"]},
+    {section: ia, urls: ["https://www.wired.com/feed/tag/ai/latest/rss"]}]}
+- {id: verge, name: The Verge, home: "https://www.theverge.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://www.theverge.com/rss/index.xml"]},
+    {section: ia, urls: ["https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"]}]}
+- {id: arstechnica, name: Ars Technica, home: "https://arstechnica.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://feeds.arstechnica.com/arstechnica/index"]},
+    {section: ia, urls: ["https://arstechnica.com/ai/feed/"]}]}
+- {id: ieeespectrum, name: IEEE Spectrum, home: "https://spectrum.ieee.org", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://spectrum.ieee.org/feeds/feed.rss"]}]}
+- {id: techcrunch, name: TechCrunch, home: "https://techcrunch.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://techcrunch.com/feed/"]}]}
+- {id: 404media, name: 404 Media, home: "https://www.404media.co", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://www.404media.co/rss/"]}]}
+- {id: restofworld, name: Rest of World, home: "https://restofworld.org", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]}]}
+- {id: markup, name: The Markup, home: "https://themarkup.org", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://themarkup.org/feeds/rss.xml"]}]}
+- {id: engadget, name: Engadget, home: "https://www.engadget.com", lang: en, feeds: [
+    {section: tecnologia, urls: ["https://www.engadget.com/rss.xml"]}]}
+- {id: xataka, name: Xataka, home: "https://www.xataka.com", lang: es, feeds: [
+    {section: tecnologia, urls: ["https://www.xataka.com/feedburner.xml", "https://www.xataka.com/index.xml"]}]}
+- {id: hipertextual, name: Hipertextual, home: "https://hipertextual.com", lang: es, feeds: [
+    {section: tecnologia, urls: ["https://hipertextual.com/feed"]}]}
+- {id: microsiervos, name: Microsiervos, home: "https://www.microsiervos.com", lang: es, feeds: [
+    {section: tecnologia, urls: ["https://www.microsiervos.com/index.xml"]}]}
+# ---------- IA
+- {id: simonw, name: Simon Willison, home: "https://simonwillison.net", lang: en, feeds: [
+    {section: ia, urls: ["https://simonwillison.net/atom/entries/", "https://simonwillison.net/atom/everything/"]}]}
+- {id: importai, name: Import AI, home: "https://importai.substack.com", lang: en, feeds: [
+    {section: ia, urls: ["https://importai.substack.com/feed", "https://jack-clark.net/feed/"]}]}
+- {id: aisnakeoil, name: AI Snake Oil, home: "https://www.aisnakeoil.com", lang: en, feeds: [
+    {section: ia, urls: ["https://www.aisnakeoil.com/feed", "https://aisnakeoil.substack.com/feed"]}]}
+- {id: algobridge, name: The Algorithmic Bridge, home: "https://www.thealgorithmicbridge.com", lang: en, feeds: [
+    {section: ia, urls: ["https://www.thealgorithmicbridge.com/feed", "https://thealgorithmicbridge.substack.com/feed"]}]}
+- {id: huggingface, name: Hugging Face Blog, home: "https://huggingface.co/blog", lang: en, feeds: [
+    {section: ia, urls: ["https://huggingface.co/blog/feed.xml"]}]}
+- {id: deepmind, name: Google DeepMind, home: "https://deepmind.google", lang: en, feeds: [
+    {section: ia, urls: ["https://deepmind.google/blog/rss.xml", "https://deepmind.google/discover/blog/rss.xml"]}]}
+- {id: openai, name: OpenAI News, home: "https://openai.com/news", lang: en, feeds: [
+    {section: ia, urls: ["https://openai.com/news/rss.xml", "https://openai.com/blog/rss.xml"]}]}
+- {id: techpolicy, name: Tech Policy Press, home: "https://techpolicy.press", lang: en, feeds: [
+    {section: ia, urls: ["https://techpolicy.press/rss/", "https://techpolicy.press/feed/"]}]}
+- {id: arxivcy, name: arXiv cs.CY (preprints), home: "https://arxiv.org/list/cs.CY/recent", lang: en, kind: preprint, max_items: 40, feeds: [
+    {section: ia, urls: ["https://rss.arxiv.org/rss/cs.CY"]}]}
+- {id: arxivai, name: arXiv cs.AI (preprints), home: "https://arxiv.org/list/cs.AI/recent", lang: en, kind: preprint, max_items: 40, feeds: [
+    {section: ia, urls: ["https://rss.arxiv.org/rss/cs.AI"]}]}
+# ---------- Ciencia
+- {id: nature, name: Nature, home: "https://www.nature.com", lang: en, feeds: [
+    {section: ciencia, urls: ["https://www.nature.com/nature.rss"]}]}
+- {id: science, name: Science, home: "https://www.science.org", lang: en, feeds: [
+    {section: ciencia, urls: ["https://www.science.org/rss/news_current.xml"]}]}
+- {id: quanta, name: Quanta Magazine, home: "https://www.quantamagazine.org", lang: en, feeds: [
+    {section: ciencia, urls: ["https://www.quantamagazine.org/feed/"]}]}
+- {id: eurekalert, name: EurekAlert!, home: "https://www.eurekalert.org", lang: en, max_items: 40, feeds: [
+    {section: ciencia, urls: ["https://www.eurekalert.org/rss.xml", "https://www.eurekalert.org/rss/technology_engineering.xml"]}]}
+- {id: retractionwatch, name: Retraction Watch, home: "https://retractionwatch.com", lang: en, feeds: [
+    {section: ciencia, urls: ["https://retractionwatch.com/feed/"]}]}
+- {id: undark, name: Undark, home: "https://undark.org", lang: en, feeds: [
+    {section: ciencia, urls: ["https://undark.org/feed/"]}]}
+- {id: sciam, name: Scientific American, home: "https://www.scientificamerican.com", lang: en, feeds: [
+    {section: ciencia, urls: ["https://www.scientificamerican.com/platform/syndication/rss/", "http://rss.sciam.com/ScientificAmerican-Global"]}]}
+- {id: livescience, name: Live Science, home: "https://www.livescience.com", lang: en, feeds: [
+    {section: ciencia, urls: ["https://www.livescience.com/feeds/all"]}]}
+- {id: neurosciencenews, name: Neuroscience News, home: "https://neurosciencenews.com", lang: en, feeds: [
+    {section: ciencia, urls: ["https://neurosciencenews.com/feed/"]}]}
+- {id: smc, name: Science Media Centre España, home: "https://sciencemediacentre.es", lang: es, feeds: [
+    {section: ciencia, urls: ["https://sciencemediacentre.es/rss.xml", "https://sciencemediacentre.es/feed"]}]}
+- {id: conversationes, name: The Conversation (España), home: "https://theconversation.com/es", lang: es, feeds: [
+    {section: ciencia, urls: ["https://theconversation.com/es/articles.atom"]}]}
+- {id: sinc, name: Agencia SINC, home: "https://www.agenciasinc.es", lang: es, suggested: true, feeds: [
+    {section: ciencia, urls: ["https://www.agenciasinc.es/rss/Noticias", "https://www.agenciasinc.es/rss"]}]}
+- {id: medrxiv, name: medRxiv (preprints), home: "https://www.medrxiv.org", lang: en, kind: preprint, max_items: 30, feeds: [
+    {section: ciencia, urls: ["https://connect.medrxiv.org/medrxiv_xml/all", "http://connect.medrxiv.org/medrxiv_xml/all"]}]}

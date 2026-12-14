@@ -1,0 +1,46 @@
+# Ajustes del recolector (las fuentes están en sources.yaml)
+
+timezone: Europe/Madrid
+
+# Secciones, en el orden en que aparecen en la interfaz
+sections:
+  - {id: estatal,       label: "Estatal"}
+  - {id: internacional, label: "Internacional"}
+  - {id: tecnologia,    label: "Tecnología"}
+  - {id: ia,            label: "IA"}
+  - {id: ciencia,       label: "Ciencia"}
+
+# Antigüedad máxima (horas) de una noticia para entrar en el Discover, por sección
+window_hours: {estatal: 48, internacional: 48, tecnologia: 72, ia: 168, ciencia: 168}
+
+# Vida media (horas) de la relevancia: cuanto menor, más pesa la actualidad
+recency_halflife_hours: {estatal: 10, internacional: 12, tecnologia: 24, ia: 48, ciencia: 48}
+
+max_items_per_feed: 40     # se toman las primeras N entradas de cada feed (orden editorial)
+
+cluster:
+  threshold: 0.24          # similitud media mínima (coseno TF-IDF) para considerar dos piezas el mismo hecho
+  max_gap_hours: 48        # no se agrupan piezas separadas más de esto…
+  max_gap_hours_slow: 120  # …salvo en IA y ciencia
+
+# Titulares que se descartan (expresiones regulares, sin distinguir mayúsculas): contenido comercial y similar
+exclude_title_patterns:
+  - "\\bofertas?\\b.*\\b(hoy|amazon|aliexpress|black friday|cyber monday)\\b"
+  - "\\bchollos?\\b"
+  - "c[oó]digos? (de )?descuento|c[oó]digo promocional"
+  - "\\bhor[oó]scopo\\b"
+  - "\\b(best|top) deals?\\b|\\bdeals? of the day\\b|\\b\\d+% off\\b"
+  - "\\bloter[ií]a\\b.*\\b(comprobar|resultados?)\\b"
+
+enrich_budget: 150         # visitas a artículos por pasada para completar imagen o entradilla (trafilatura)
+
+# Temas multilingües por defecto (la interfaz permite añadir otros).
+# Palabras de 2–3 letras en mayúsculas (IA, AI, KI, UGR) se buscan como sigla exacta.
+topics:
+  - {id: ia, label: "Inteligencia artificial", keywords: [inteligencia artificial, IA, artificial intelligence, AI, LLM, ChatGPT, OpenAI, Anthropic, Gemini, DeepMind, intelligence artificielle, künstliche Intelligenz, KI, intelligenza artificiale, inteligência artificial]}
+  - {id: vivienda, label: "Vivienda", keywords: [vivienda, alquiler, alquileres, desahucio, inquilinos, housing, rent, renters, eviction, logement, loyer, Wohnung, Miete, Mieten, affitto, habitação]}
+  - {id: clima, label: "Clima y energía", keywords: [cambio climático, calentamiento global, emisiones, descarbonización, climate change, global warming, emissions, climat, réchauffement, Klimawandel, Klima, clima]}
+  - {id: biotec, label: "Biotecnología", keywords: [CRISPR, edición genética, terapia génica, genoma, células madre, gene editing, gene therapy, genome, stem cells, biotech, biotecnología, génomique, Gentherapie]}
+  - {id: universidad, label: "Universidad e investigación", keywords: [universidad, universidades, CSIC, ANECA, investigadores, university, universities, researchers, academia, higher education, université, Hochschule, Universität]}
+  - {id: desinfo, label: "Desinformación", keywords: [desinformación, bulo, bulos, fact-check, verificación, disinformation, misinformation, fake news, désinformation, Desinformation]}
+  - {id: granada, label: "Granada", keywords: [Granada, UGR, Alhambra, granadino, granadina]}

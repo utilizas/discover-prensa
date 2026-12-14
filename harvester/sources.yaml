@@ -1,0 +1,767 @@
+# Fuentes del Discover de prensa — revisadas el 2026-12-14
+# Cada feed declara la sección donde caen sus noticias. type: rss (por defecto) | sitemap (Google News) | html (portada).
+# path_sections asigna sección según la ruta de la URL; only_mapped: true descarta lo que no encaje (deportes, gente...).
+# Para desactivar una fuente: enabled: false. El recolector intenta además autodetección si un feed falla.
+
+# ======================================================================
+# ESTATAL
+# ======================================================================
+- id: elpais
+  name: "El País"
+  home: https://elpais.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada"
+    - section: internacional
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada"
+    - section: tecnologia
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada"
+    - section: ciencia
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada"
+- id: eldiario
+  name: "elDiario.es"
+  home: https://www.eldiario.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.eldiario.es/rss/politica/"
+    - section: internacional
+      url: "https://www.eldiario.es/rss/internacional/"
+    - section: tecnologia
+      url: "https://www.eldiario.es/rss/tecnologia/"
+    - section: ciencia
+      url: "https://www.eldiario.es/rss/ciencia/"
+- id: elmundo
+  name: "El Mundo"
+  home: https://www.elmundo.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml"
+    - section: internacional
+      url: "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml"
+    - section: ciencia
+      url: "https://e00-elmundo.uecdn.es/elmundo/rss/ciencia.xml"
+- id: abc
+  name: "ABC"
+  home: https://www.abc.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.abc.es/rss/2.0/espana/"
+    - section: internacional
+      url: "https://www.abc.es/rss/2.0/internacional/"
+    - section: tecnologia
+      url: "https://www.abc.es/rss/2.0/tecnologia/"
+    - section: ciencia
+      url: "https://www.abc.es/rss/2.0/ciencia/"
+- id: lavanguardia
+  name: "La Vanguardia"
+  home: https://www.lavanguardia.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.lavanguardia.com/rss/politica.xml"
+    - section: internacional
+      url: "https://www.lavanguardia.com/rss/internacional.xml"
+    - section: tecnologia
+      url: "https://www.lavanguardia.com/rss/tecnologia.xml"
+    - section: ciencia
+      url: "https://www.lavanguardia.com/rss/ciencia.xml"
+- id: elperiodico
+  name: "El Periódico"
+  home: https://www.elperiodico.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.elperiodico.com/es/rss/politica/rss.xml"
+    - section: internacional
+      url: "https://www.elperiodico.com/es/rss/internacional/rss.xml"
+- id: publico
+  name: "Público"
+  home: https://www.publico.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.publico.es/"
+      type: html
+      path_sections: {"politica": "estatal", "sociedad": "estatal", "internacional": "internacional", "ciencias": "ciencia", "tecnologia": "tecnologia", "economia": "estatal"}
+      only_mapped: true
+- id: infolibre
+  name: "infoLibre"
+  home: https://www.infolibre.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.infolibre.es/rss/"
+- id: elconfidencial
+  name: "El Confidencial"
+  home: https://www.elconfidencial.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://rss.elconfidencial.com/espana/"
+    - section: internacional
+      url: "https://rss.elconfidencial.com/mundo/"
+    - section: tecnologia
+      url: "https://rss.elconfidencial.com/tecnologia/"
+- id: 20minutos
+  name: "20 Minutos"
+  home: https://www.20minutos.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.20minutos.es/rss/nacional/"
+    - section: internacional
+      url: "https://www.20minutos.es/rss/internacional/"
+    - section: tecnologia
+      url: "https://www.20minutos.es/rss/tecnologia/"
+- id: elespanol
+  name: "El Español"
+  home: https://www.elespanol.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.elespanol.com/rss/espana/"
+- id: larazon
+  name: "La Razón"
+  home: https://www.larazon.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.larazon.es/?outputType=xml"
+      path_sections: {"espana": "estatal", "internacional": "internacional", "tecnologia": "tecnologia", "ciencia": "ciencia"}
+      only_mapped: true
+- id: vozgalicia
+  name: "La Voz de Galicia"
+  home: https://www.lavozdegalicia.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.lavozdegalicia.es/espana/index.xml"
+- id: ideal
+  name: "Ideal (Granada)"
+  home: https://www.ideal.es/granada/
+  lang: es
+  local: true      # Granada
+  feeds:
+    - section: estatal
+      url: "https://www.ideal.es/rss/2.0/?section=granada"
+- id: granadahoy
+  name: "Granada Hoy"
+  home: https://www.granadahoy.com
+  lang: es
+  local: true      # Granada
+  feeds:
+    - section: estatal
+      url: "https://www.granadahoy.com/rss/granada/"
+- id: ahoragranada
+  name: "Ahora Granada"
+  home: https://www.ahoragranada.com
+  lang: es
+  local: true      # Granada
+  feeds:
+    - section: estatal
+      url: "https://www.ahoragranada.com/feed/"
+- id: elsalto
+  name: "El Salto"
+  home: https://www.elsaltodiario.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.elsaltodiario.com/general/feed"
+- id: ctxt
+  name: "CTXT"
+  home: https://ctxt.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://ctxt.es/sitemap-news.xml"
+      type: sitemap
+- id: lamarea
+  name: "La Marea"
+  home: https://www.lamarea.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.lamarea.com/feed/"
+- id: newtral
+  name: "Newtral"
+  home: https://www.newtral.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.newtral.es/feed/"
+- id: maldita
+  name: "Maldita.es"
+  home: https://maldita.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://maldita.es/feed/"
+- id: europapress
+  name: "Europa Press"
+  home: https://www.europapress.es
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.europapress.es/rss/rss.aspx?ch=00066"
+    - section: internacional
+      url: "https://www.europapress.es/rss/rss.aspx?ch=00069"
+- id: efe
+  name: "Agencia EFE"
+  home: https://efe.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://efe.com/news-sitemap.xml"
+      type: sitemap
+      path_sections: {"espana": "estatal", "politica": "estatal", "mundo": "internacional", "ciencia-y-tecnologia": "tecnologia", "ciencia": "ciencia", "efe-ia": "ia", "sociedad": "estatal", "economia": "estatal"}
+      only_mapped: true
+- id: elindependiente
+  name: "El Independiente"
+  home: https://www.elindependiente.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.elindependiente.com/feed/"
+- id: elcorreo
+  name: "El Correo"
+  home: https://www.elcorreo.com
+  lang: es
+  feeds:
+    - section: estatal
+      url: "https://www.elcorreo.com/rss/2.0/?section=politica"
+
+# ======================================================================
+# INTERNACIONAL
+# ======================================================================
+- id: bbcmundo
+  name: "BBC Mundo"
+  home: https://www.bbc.com/mundo
+  lang: es
+  feeds:
+    - section: internacional
+      url: "https://feeds.bbci.co.uk/mundo/rss.xml"
+- id: ordenmundial
+  name: "El Orden Mundial"
+  home: https://elordenmundial.com
+  lang: es
+  feeds:
+    - section: internacional
+      url: "https://elordenmundial.com/feed/"
+- id: guardian
+  name: "The Guardian"
+  home: https://www.theguardian.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.theguardian.com/world/rss"
+      # verificado desde navegador; vetado en el entorno de pruebas
+    - section: tecnologia
+      url: "https://www.theguardian.com/technology/rss"
+    - section: ciencia
+      url: "https://www.theguardian.com/science/rss"
+- id: bbc
+  name: "BBC News"
+  home: https://www.bbc.com/news
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    - section: tecnologia
+      url: "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    - section: ciencia
+      url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+- id: nyt
+  name: "The New York Times"
+  home: https://www.nytimes.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    - section: tecnologia
+      url: "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
+    - section: ciencia
+      url: "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml"
+- id: wapo
+  name: "The Washington Post"
+  home: https://www.washingtonpost.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://feeds.washingtonpost.com/rss/world"
+- id: aljazeera
+  name: "Al Jazeera"
+  home: https://www.aljazeera.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.aljazeera.com/xml/rss/all.xml"
+- id: npr
+  name: "NPR"
+  home: https://www.npr.org
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://feeds.npr.org/1004/rss.xml"
+      # verificado desde navegador; vetado en el entorno de pruebas
+- id: economist
+  name: "The Economist"
+  home: https://www.economist.com
+  lang: en
+  max_items: 30
+  feeds:
+    - section: internacional
+      url: "https://www.economist.com/international/rss.xml"
+- id: foreignaffairs
+  name: "Foreign Affairs"
+  home: https://www.foreignaffairs.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.foreignaffairs.com/rss.xml"
+- id: politicoeu
+  name: "Politico Europe"
+  home: https://www.politico.eu
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.politico.eu/feed/"
+- id: ft
+  name: "Financial Times"
+  home: https://www.ft.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.ft.com/world?format=rss"
+- id: independent
+  name: "The Independent"
+  home: https://www.independent.co.uk
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.independent.co.uk/news/world/rss"
+- id: propublica
+  name: "ProPublica"
+  home: https://www.propublica.org
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.propublica.org/feeds/propublica/main"
+- id: intercept
+  name: "The Intercept"
+  home: https://theintercept.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://theintercept.com/feed/?lang=en"
+- id: conversation
+  name: "The Conversation"
+  home: https://theconversation.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://theconversation.com/global/articles.atom"
+- id: scmp
+  name: "South China Morning Post"
+  home: https://www.scmp.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.scmp.com/rss/91/feed"
+- id: thehindu
+  name: "The Hindu"
+  home: https://www.thehindu.com
+  lang: en
+  feeds:
+    - section: internacional
+      url: "https://www.thehindu.com/news/international/feeder/default.rss"
+- id: lemonde
+  name: "Le Monde"
+  home: https://www.lemonde.fr
+  lang: fr
+  feeds:
+    - section: internacional
+      url: "https://www.lemonde.fr/international/rss_full.xml"
+    - section: tecnologia
+      url: "https://www.lemonde.fr/pixels/rss_full.xml"
+    - section: ciencia
+      url: "https://www.lemonde.fr/sciences/rss_full.xml"
+- id: liberation
+  name: "Libération"
+  home: https://www.liberation.fr
+  lang: fr
+  feeds:
+    - section: internacional
+      url: "https://www.liberation.fr/arc/outboundfeeds/rss-all/category/international/?outputType=xml"
+- id: lefigaro
+  name: "Le Figaro"
+  home: https://www.lefigaro.fr
+  lang: fr
+  feeds:
+    - section: internacional
+      url: "https://www.lefigaro.fr/rss/figaro_international.xml"
+- id: lacroix
+  name: "La Croix"
+  home: https://www.la-croix.com
+  lang: fr
+  feeds:
+    - section: internacional
+      url: "https://www.la-croix.com/feeds/sitemaps/sitemap_news.xml"
+      type: sitemap
+      path_sections: {"international": "internacional", "monde": "internacional", "europe": "internacional", "sciences": "ciencia"}
+      only_mapped: true
+- id: spiegel
+  name: "Der Spiegel"
+  home: https://www.spiegel.de
+  lang: de
+  feeds:
+    - section: internacional
+      url: "https://www.spiegel.de/ausland/index.rss"
+    - section: tecnologia
+      url: "https://www.spiegel.de/netzwelt/index.rss"
+    - section: ciencia
+      url: "https://www.spiegel.de/wissenschaft/index.rss"
+- id: faz
+  name: "Frankfurter Allgemeine"
+  home: https://www.faz.net
+  lang: de
+  enabled: false    # Redirige a una página de consentimiento (HTTP 302); sin feed utilizable
+  feeds:
+    - section: internacional
+      url: "https://www.faz.net/rss/aktuell/politik/ausland/"
+- id: sz
+  name: "Süddeutsche Zeitung"
+  home: https://www.sueddeutsche.de
+  lang: de
+  feeds:
+    - section: internacional
+      url: "https://rss.sueddeutsche.de/rss/Politik"
+- id: zeit
+  name: "Die Zeit"
+  home: https://www.zeit.de
+  lang: de
+  feeds:
+    - section: internacional
+      url: "https://newsfeed.zeit.de/politik/ausland/index"
+- id: nzz
+  name: "NZZ"
+  home: https://www.nzz.ch
+  lang: de
+  feeds:
+    - section: internacional
+      url: "https://www.nzz.ch/international.rss"
+- id: corriere
+  name: "Corriere della Sera"
+  home: https://www.corriere.it
+  lang: it
+  enabled: false    # Sus RSS llevan años sin actualizarse y no publica sitemap de noticias accesible
+  feeds:
+    - section: internacional
+      url: "https://xml2.corriereobjects.it/rss/esteri.xml"
+- id: repubblica
+  name: "La Repubblica"
+  home: https://www.repubblica.it
+  lang: it
+  feeds:
+    - section: internacional
+      url: "https://www.repubblica.it/rss/esteri/rss2.0.xml"
+- id: dn
+  name: "Diário de Notícias"
+  home: https://www.dn.pt
+  lang: pt
+  feeds:
+    - section: internacional
+      url: "https://www.dn.pt/feed/"
+      path_sections: {"internacional": "internacional", "mundo": "internacional"}
+      only_mapped: true
+
+# ======================================================================
+# TECNOLOGÍA
+# ======================================================================
+- id: mittr
+  name: "MIT Technology Review"
+  home: https://www.technologyreview.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://www.technologyreview.com/feed/"
+    - section: ia
+      url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+- id: wired
+  name: "Wired"
+  home: https://www.wired.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://www.wired.com/feed/rss"
+    - section: ia
+      url: "https://www.wired.com/feed/tag/ai/latest/rss"
+- id: verge
+  name: "The Verge"
+  home: https://www.theverge.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://www.theverge.com/rss/index.xml"
+    - section: ia
+      url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+- id: arstechnica
+  name: "Ars Technica"
+  home: https://arstechnica.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://feeds.arstechnica.com/arstechnica/index"
+    - section: ia
+      url: "https://arstechnica.com/ai/feed/"
+- id: ieeespectrum
+  name: "IEEE Spectrum"
+  home: https://spectrum.ieee.org
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://spectrum.ieee.org/feeds/feed.rss"
+- id: techcrunch
+  name: "TechCrunch"
+  home: https://techcrunch.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://techcrunch.com/feed/"
+- id: 404media
+  name: "404 Media"
+  home: https://www.404media.co
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://www.404media.co/rss/"
+- id: restofworld
+  name: "Rest of World"
+  home: https://restofworld.org
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://restofworld.org/feed/latest/"
+- id: markup
+  name: "The Markup"
+  home: https://themarkup.org
+  lang: en
+  enabled: false    # Sin publicaciones nuevas desde hace ~2 meses
+  feeds:
+    - section: tecnologia
+      url: "https://themarkup.org/feeds/rss.xml"
+- id: engadget
+  name: "Engadget"
+  home: https://www.engadget.com
+  lang: en
+  feeds:
+    - section: tecnologia
+      url: "https://www.engadget.com/rss.xml"
+- id: xataka
+  name: "Xataka"
+  home: https://www.xataka.com
+  lang: es
+  feeds:
+    - section: tecnologia
+      url: "https://www.xataka.com/feedburner.xml"
+- id: hipertextual
+  name: "Hipertextual"
+  home: https://hipertextual.com
+  lang: es
+  feeds:
+    - section: tecnologia
+      url: "https://hipertextual.com/feed"
+- id: microsiervos
+  name: "Microsiervos"
+  home: https://www.microsiervos.com
+  lang: es
+  feeds:
+    - section: tecnologia
+      url: "https://www.microsiervos.com/index.xml"
+
+# ======================================================================
+# INTELIGENCIA ARTIFICIAL
+# ======================================================================
+- id: simonw
+  name: "Simon Willison"
+  home: https://simonwillison.net
+  lang: en
+  feeds:
+    - section: ia
+      url: "https://simonwillison.net/atom/entries/"
+- id: importai
+  name: "Import AI"
+  home: https://importai.substack.com
+  lang: en
+  feeds:
+    - section: ia
+      url: "https://importai.substack.com/feed"
+- id: aisnakeoil
+  name: "AI Snake Oil"
+  home: https://www.aisnakeoil.com
+  lang: en
+  feeds:
+    - section: ia
+      url: "https://www.aisnakeoil.com/feed"
+- id: algobridge
+  name: "The Algorithmic Bridge"
+  home: https://www.thealgorithmicbridge.com
+  lang: en
+  feeds:
+    - section: ia
+      url: "https://www.thealgorithmicbridge.com/feed"
+- id: huggingface
+  name: "Hugging Face Blog"
+  home: https://huggingface.co/blog
+  lang: en
+  max_items: 20
+  feeds:
+    - section: ia
+      url: "https://huggingface.co/blog/feed.xml"
+- id: deepmind
+  name: "Google DeepMind"
+  home: https://deepmind.google
+  lang: en
+  feeds:
+    - section: ia
+      url: "https://deepmind.google/blog/rss.xml"
+- id: openai
+  name: "OpenAI News"
+  home: https://openai.com/news
+  lang: en
+  max_items: 20
+  feeds:
+    - section: ia
+      url: "https://openai.com/news/rss.xml"
+- id: techpolicy
+  name: "Tech Policy Press"
+  home: https://techpolicy.press
+  lang: en
+  max_items: 25
+  feeds:
+    - section: ia
+      url: "https://techpolicy.press/rss/feed.xml"
+- id: arxivcy
+  name: "arXiv cs.CY (preprints)"
+  home: https://arxiv.org/list/cs.CY/recent
+  lang: en
+  kind: preprint
+  max_items: 40
+  feeds:
+    - section: ia
+      url: "https://rss.arxiv.org/rss/cs.CY"
+- id: arxivai
+  name: "arXiv cs.AI (preprints)"
+  home: https://arxiv.org/list/cs.AI/recent
+  lang: en
+  kind: preprint
+  max_items: 40
+  enabled: false    # Volumen muy alto (~380/día) y sin orden de relevancia; activar si se quiere
+  feeds:
+    - section: ia
+      url: "https://rss.arxiv.org/rss/cs.AI"
+
+# ======================================================================
+# CIENCIA
+# ======================================================================
+- id: nature
+  name: "Nature"
+  home: https://www.nature.com
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://www.nature.com/nature.rss"
+- id: science
+  name: "Science"
+  home: https://www.science.org
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://www.science.org/rss/news_current.xml"
+- id: quanta
+  name: "Quanta Magazine"
+  home: https://www.quantamagazine.org
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://www.quantamagazine.org/feed/"
+- id: eurekalert
+  name: "EurekAlert!"
+  home: https://www.eurekalert.org
+  lang: en
+  enabled: false    # Ya no ofrece RSS ni sitemap de noticias
+  feeds:
+    - section: ciencia
+      url: "https://www.eurekalert.org/rss.xml"
+- id: retractionwatch
+  name: "Retraction Watch"
+  home: https://retractionwatch.com
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://retractionwatch.com/feed/"
+- id: undark
+  name: "Undark"
+  home: https://undark.org
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://undark.org/feed/"
+- id: sciam
+  name: "Scientific American"
+  home: https://www.scientificamerican.com
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://www.scientificamerican.com/platform/syndication/rss/"
+- id: livescience
+  name: "Live Science"
+  home: https://www.livescience.com
+  lang: en
+  feeds:
+    - section: ciencia
+      url: "https://www.livescience.com/feeds/all"
+- id: neurosciencenews
+  name: "Neuroscience News"
+  home: https://neurosciencenews.com
+  lang: en
+  enabled: false    # Protección anti-bots (HTTP 520)
+  feeds:
+    - section: ciencia
+      url: "https://neurosciencenews.com/feed/"
+- id: smc
+  name: "Science Media Centre España"
+  home: https://sciencemediacentre.es
+  lang: es
+  enabled: false    # Su RSS lleva ~8 meses sin actualizarse
+  feeds:
+    - section: ciencia
+      url: "https://sciencemediacentre.es/rss.xml"
+- id: conversationes
+  name: "The Conversation (España)"
+  home: https://theconversation.com/es
+  lang: es
+  feeds:
+    - section: ciencia
+      url: "https://theconversation.com/es/articles.atom"
+- id: sinc
+  name: "Agencia SINC"
+  home: https://www.agenciasinc.es
+  lang: es
+  suggested: true  # no estaba en tu directorio
+  enabled: false    # Sin RSS ni sitemap de noticias (fuente sugerida, no estaba en tu directorio)
+  feeds:
+    - section: ciencia
+      url: "https://www.agenciasinc.es/rss/Noticias"
+- id: medrxiv
+  name: "medRxiv (preprints)"
+  home: https://www.medrxiv.org
+  lang: en
+  kind: preprint
+  enabled: false    # El RSS antiguo devuelve 404; habría que usar su API
+  feeds:
+    - section: ciencia
+      url: "https://connect.medrxiv.org/medrxiv_xml/all"
