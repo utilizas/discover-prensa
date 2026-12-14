@@ -1,0 +1,65 @@
+name: Discover de prensa
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # cada hora, en el minuto 17 (UTC); GitHub puede retrasarlo unos minutos
+  workflow_dispatch:          # botón «Run workflow» para lanzarlo a mano
+  push:
+    branches: [main]
+    paths: ["site/index.html", "harvester/**", ".github/workflows/discover.yml"]
+
+permissions:
+  contents: write             # para guardar el archivo diario
+  pages: write
+  id-token: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  recolectar-y-publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: harvester/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r harvester/requirements.txt
+
+      - name: Recolectar, agrupar y archivar
+        run: |
+          python harvester/harvest.py \
+            --prev "$SITE_URL/data/news.json" \
+            --prev-status "$SITE_URL/data/status.json" \
+            --out site/data \
+            --archive-dir archive
+
+      - name: Guardar el archivo diario (si hay uno nuevo)
+        run: |
+          if [ -n "$(git status --porcelain archive)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add archive
+            git commit -m "Archivo diario $(date -u +%F)"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
