@@ -102,3 +102,4 @@ El token caduca en la fecha que elijas: renuévalo y actualiza la propiedad. El 
 - **GitHub desactiva los workflows programados** de repos públicos tras 60 días sin actividad. El commit diario del archivo debería mantenerlo activo; si aun así se para, *Actions → Discover de prensa → Enable workflow*.
 - Algunos medios pueden bloquear las IP de GitHub; aparecerán en rojo en **Fuentes**.
 - **Uso:** la página muestra titulares, extractos breves y enlaces a cada medio. Está pensada para uso personal; si se abre al público conviene mantener los extractos muy breves (derecho afín de los editores de prensa, RDL 24/2021).
+- **La licencia MIT cubre el código**. Los titulares, extractos e imágenes recogidos pertenecen a sus medios y se enlazan siempre a la fuente original.
