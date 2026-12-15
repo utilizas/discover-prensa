@@ -3,7 +3,7 @@ name: Discover de prensa
 on:
   schedule:
     - cron: "17 * * * *"      # cada hora, en el minuto 17 (UTC); GitHub puede retrasarlo unos minutos
-  workflow_dispatch:          # botón «Run workflow» para lanzarlo a mano
+  workflow_dispatch:          # botón «Run workflow» y disparador externo (Apps Script, ver README)
   push:
     branches: [main]
     paths: ["site/index.html", "harvester/**", ".github/workflows/discover.yml"]
@@ -23,13 +23,13 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     env:
       SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -57,9 +57,17 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # Publicar; si el servicio de artefactos tarda en registrarlo, se reintenta una vez
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Esperar antes de reintentar
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
