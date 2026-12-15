@@ -130,7 +130,7 @@ def item_id(url: str) -> str:
 
 
 BOILER = re.compile(r"\s*(The post .{0,200} appeared first on .{0,120}\.?|Continue reading.{0,40}|Leer más.{0,10}|"
-                    r"Seguir leyendo.{0,10}|Read more.{0,10}|\[…\]|\[\.\.\.\]|Comments)\s*$", re.I)
+                    r"Seguir leyendo.{0,10}|Read more.{0,10}|\[…\]|\[\.\.\.\]|Comments|Leer)\s*$", re.I)
 
 
 def clean_text(s: str | None, limit: int | None = None) -> str:
@@ -569,6 +569,8 @@ def build_clusters(items: dict, sources_by_id: dict, cfg) -> tuple[list[dict], l
     for it in news:
         by_lang[it["lang"]].append(it)
     hl = cfg["recency_halflife_hours"]
+    fresh_cfg = cfg.get("fresh_hours", {})
+    story_cfg = cfg.get("story_halflife_hours", {})
     clusters = []
     for lang, its in by_lang.items():
         t0 = time.time()
@@ -590,11 +592,21 @@ def build_clusters(items: dict, sources_by_id: dict, cfg) -> tuple[list[dict], l
                     srcs.append(m["source"])
             times = [parse_iso(m["published"]) or parse_iso(m["first_seen"]) for m in members]
             newest, oldest = max(times), min(times)
-            coverage = sum(0.5 if sources_by_id[s].get("local") else 1.0 for s in srcs)
+            # Relevancia: pesa sobre todo la cobertura RECIENTE (medios que han publicado en las últimas
+            # fresh_hours); la cobertura antigua cuenta un 35 %. Además, un hecho que ya lleva tiempo
+            # en circulación decae aunque siga recibiendo alguna pieza nueva.
+            fresh_h = fresh_cfg.get(section, 12)
+            weight = lambda s: 0.5 if sources_by_id[s].get("local") else 1.0
+            recent_srcs = {m["source"] for m, t in zip(members, times) if NOW - t <= fresh_h * 3600}
+            cov_all = sum(weight(s) for s in srcs)
+            cov_recent = sum(weight(s) for s in recent_srcs)
+            coverage = cov_recent + 0.35 * (cov_all - cov_recent)
             prominence = sum(1.0 / (1.0 + r / 5.0) for r in best_rank.values())
             age_h = max(0.0, (NOW - newest) / 3600)
             recency = 0.5 ** (age_h / hl.get(section, 12))
-            score = (coverage ** 1.3 + 0.6 * prominence) * recency
+            story_age_h = max(0.0, (NOW - oldest) / 3600)
+            age_decay = 0.5 ** (max(0.0, story_age_h - fresh_h) / story_cfg.get(section, 36))
+            score = (coverage ** 1.3 + 0.6 * prominence) * recency * age_decay
             members.sort(key=lambda m: (-m.get("_cent", 0), best_rank.get(m["source"], 99)))
             rep = min(members, key=lambda m: (bool(LIVE.search(m["title"])) or len(m["title"]) < 35,
                                               -m.get("_cent", 0)))
@@ -605,7 +617,7 @@ def build_clusters(items: dict, sources_by_id: dict, cfg) -> tuple[list[dict], l
                 "id": cid, "lang": lang, "section": section, "score": round(score, 4),
                 "title": rep["title"], "summary": clean_text(summary, 320), "image": image,
                 "url": rep["url"], "rep": rep["id"],
-                "n_sources": len(srcs), "n_items": len(members), "sources": srcs,
+                "n_sources": len(srcs), "n_recent": len(recent_srcs), "n_items": len(members), "sources": srcs,
                 "first_seen": iso(oldest), "updated": iso(newest), "keywords": kw,
                 "items": [m["id"] for m in sorted(members, key=lambda m: (best_rank.get(m["source"], 99), m["source"]))],
             })
@@ -757,9 +769,11 @@ def main(argv=None):
     news = {"version": 1, "generated": gen, "timezone": cfg.get("timezone"),
             "sections": cfg["sections"], "topics": cfg.get("topics", []),
             "window_hours": cfg["window_hours"], "sources": src_public,
+            "trigger_url": (cfg.get("trigger_url") or "").strip() or None,
             "clusters": clusters, "preprints": [p["id"] for p in preprints[:120]],
             "items": {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in items.items()}}
     (out / "news.json").write_text(json.dumps(news, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "version.json").write_text(json.dumps({"generated": gen, "clusters": len(clusters)}), encoding="utf-8")
     (out / "status.json").write_text(json.dumps({"generated": gen, "feeds": statuses}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
     log.info("Escrito %s (%.0f KB) en %.0fs", out / "news.json", (out / "news.json").stat().st_size / 1024, time.time() - t0)

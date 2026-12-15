@@ -43,7 +43,7 @@ site/index.html en GitHub Pages  →  incrustable en Google Sites
 
 La **barra de cobertura** de cada tarjeta tiene una celda por medio del mismo idioma y sección: rellena si lo ha cubierto, vacía si no.
 
-Atajos: `/` busca, `Esc` cierra. Botón de tema claro/oscuro. Las piezas aparecidas desde tu última visita llevan la etiqueta «Nuevo».
+Atajos: `/` busca, `Esc` cierra. Botones **A− / A+** para el tamaño de letra y de tema claro/oscuro (se recuerdan en el navegador). Arriba a la derecha, la hora exacta de la edición y el botón **Actualizar**. Las piezas aparecidas desde tu última visita llevan la etiqueta «Nuevo».
 
 ## Cómo funciona la recolección
 
@@ -60,7 +60,12 @@ Para cada feed de `harvester/sources.yaml`, en este orden:
 
 Dentro de cada idioma: vector TF-IDF de titular (peso doble) + entradilla, con raíces Snowball, sin palabras vacías ni rótulos («en directo», «última hora»…) y con realce de nombres propios. Clustering jerárquico de **enlace medio** con umbral de similitud (`cluster.threshold`, 0,24) y sin unir piezas separadas más de 48 h (120 h en IA y ciencia).
 
-**Puntuación** de cada hecho = (medios que lo cubren^1,3 + 0,6 × prominencia en sus feeds) × decaimiento por antigüedad. Los medios locales (Granada) cuentan medio punto, para que no inflen la cobertura estatal.
+**Puntuación** de cada hecho = (cobertura^1,3 + 0,6 × prominencia en sus feeds) × actualidad × decaimiento del hecho, donde:
+- *cobertura* cuenta al 100 % los medios que han publicado sobre el hecho en las últimas horas (`fresh_hours`: 12 h en Estatal e Internacional) y al 35 % los anteriores;
+- *actualidad* decae según la pieza más reciente (`recency_halflife_hours`);
+- *decaimiento del hecho*: pasado `fresh_hours`, un tema pierde la mitad de su peso cada `story_halflife_hours` (36 h), aunque siga recibiendo piezas. Así la portada no se queda días con el mismo asunto.
+
+Los medios locales (Granada) cuentan medio punto, para que no inflen la cobertura estatal.
 
 Si ves grupos que mezclan hechos distintos, sube el umbral (0,26–0,30); si el mismo hecho aparece partido, bájalo (0,20–0,22).
 
@@ -86,16 +91,19 @@ d <- stream_in(gzfile("archive/2026/12/2026-12-15.jsonl.gz"))
 d |> count(source, sort = TRUE)
 ```
 
-## Disparador horario externo (recomendado)
+## Disparador externo y botón «Actualizar» (recomendado)
 
-GitHub da la prioridad más baja a los horarios (`schedule`) de los repositorios nuevos y gratuitos: pueden retrasarse horas o no ejecutarse. Para que la edición se renueve de verdad cada hora, `tools/disparador-github.gs` lanza el workflow desde Google Apps Script:
+GitHub da la prioridad más baja a los horarios (`schedule`) de los repositorios nuevos y gratuitos: pueden retrasarse horas o no ejecutarse. `tools/disparador-github.gs` (Google Apps Script) resuelve las dos cosas: lanza el workflow cada hora y atiende el botón **Actualizar** de la página. El token nunca aparece en la web: solo lo conoce el script.
 
 1. En GitHub: *Settings (de tu cuenta) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*. Acceso solo a `discover-prensa`; permiso **Actions: Read and write**. Copia el token.
-2. En [script.google.com](https://script.google.com): *Nuevo proyecto* → pega el contenido de `tools/disparador-github.gs`.
+2. En [script.google.com](https://script.google.com): *Nuevo proyecto* → pega el contenido de `tools/disparador-github.gs` y guarda.
 3. *Configuración del proyecto → Propiedades del script → Añadir*: `GITHUB_TOKEN` = el token.
 4. Ejecuta `instalarDisparador` una vez (acepta los permisos) y luego `lanzarDiscover` para probar.
+5. **Para el botón:** *Implementar → Nueva implementación → Aplicación web*, con *Ejecutar como: Yo* y *Quién tiene acceso: Cualquier usuario*. Copia la URL que termina en `/exec` y pégala en `harvester/config.yaml` → `trigger_url`. Tras el commit, la siguiente edición ya lleva el botón activo.
 
-El token caduca en la fecha que elijas: renuévalo y actualiza la propiedad. El horario de GitHub se mantiene como respaldo; si coinciden dos ejecuciones, la segunda espera a que termine la primera.
+Qué hace el botón: primero mira si hay una edición publicada más reciente que la que tienes en pantalla (consultando el diminuto `data/version.json`) y la carga. Si no la hay y `trigger_url` está configurada, pide una recolección y muestra un contador hasta que se publica la nueva edición (unos 3 minutos). El script admite como mucho una recolección cada 10 minutos, de modo que aunque alguien descubra la URL no puede saturar nada.
+
+El token caduca en la fecha que elijas: renuévalo y actualiza la propiedad. Si cambias el código del script, actualiza la aplicación web con *Implementar → Gestionar implementaciones → Editar → Nueva versión* para que la URL no cambie.
 
 ## Avisos
 
