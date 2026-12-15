@@ -86,9 +86,19 @@ d <- stream_in(gzfile("archive/2026/12/2026-12-15.jsonl.gz"))
 d |> count(source, sort = TRUE)
 ```
 
+## Disparador horario externo (recomendado)
+
+GitHub da la prioridad más baja a los horarios (`schedule`) de los repositorios nuevos y gratuitos: pueden retrasarse horas o no ejecutarse. Para que la edición se renueve de verdad cada hora, `tools/disparador-github.gs` lanza el workflow desde Google Apps Script:
+
+1. En GitHub: *Settings (de tu cuenta) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*. Acceso solo a `discover-prensa`; permiso **Actions: Read and write**. Copia el token.
+2. En [script.google.com](https://script.google.com): *Nuevo proyecto* → pega el contenido de `tools/disparador-github.gs`.
+3. *Configuración del proyecto → Propiedades del script → Añadir*: `GITHUB_TOKEN` = el token.
+4. Ejecuta `instalarDisparador` una vez (acepta los permisos) y luego `lanzarDiscover` para probar.
+
+El token caduca en la fecha que elijas: renuévalo y actualiza la propiedad. El horario de GitHub se mantiene como respaldo; si coinciden dos ejecuciones, la segunda espera a que termine la primera.
+
 ## Avisos
 
 - **GitHub desactiva los workflows programados** de repos públicos tras 60 días sin actividad. El commit diario del archivo debería mantenerlo activo; si aun así se para, *Actions → Discover de prensa → Enable workflow*.
 - Algunos medios pueden bloquear las IP de GitHub; aparecerán en rojo en **Fuentes**.
 - **Uso:** la página muestra titulares, extractos breves y enlaces a cada medio. Está pensada para uso personal; si se abre al público conviene mantener los extractos muy breves (derecho afín de los editores de prensa, RDL 24/2021).
-- **La licencia MIT cubre el código**. Los titulares, extractos e imágenes recogidos pertenecen a sus medios y se enlazan siempre a la fuente original.
