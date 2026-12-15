@@ -26,7 +26,7 @@ story_halflife_hours: {estatal: 36, internacional: 36, tecnologia: 48, ia: 96, c
 
 # URL de la aplicación web de Apps Script que lanza una recolección al pulsar «Actualizar»
 # (ver README, «Botón Actualizar»). Vacía: el botón solo busca la última edición publicada.
-trigger_url: ""
+trigger_url: "https://script.google.com/macros/s/AKfycbz8gebOa--0JcRb0nlb7Ruv8Ea_lm7JelD-wUvX_yl6YMHJpcFC_Q0Qr9DfsQVlBR-_/exec"
 
 max_items_per_feed: 40     # se toman las primeras N entradas de cada feed (orden editorial)
 
