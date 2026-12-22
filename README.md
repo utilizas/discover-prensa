@@ -37,6 +37,7 @@ site/index.html en GitHub Pages  →  incrustable en Google Sites
 |---|---|
 | **Portada** | El hecho más cubierto del momento y los principales de cada sección. |
 | **Estatal · Internacional · Tecnología · IA · Ciencia** | Agrupado **por idioma** (bloques «En español», «In English»…), con chips para quedarse en uno. En IA, además, preprints recientes de arXiv (cs.CY). |
+| **Economía** | El hecho económico del día y **cuatro bloques temáticos de 6 hechos (filas de 3 + 3)**: prensa económica internacional · análisis y opinión · prensa económica en español · empresa, inversión y emprendimiento. Debajo, **«Mostrar más titulares»** añade 12 más cada vez, por relevancia. Los chips de idioma siguen disponibles. |
 | **Detalle de un hecho** | «Cómo lo titula cada medio» (comparación de titulares con hora y posición en portada), «Sin rastro en» (medios del mismo idioma y sección, activos en la ventana, que no lo han publicado) y exportación a **Markdown** para clase. |
 | **Temas** | Filtros **multilingües** que cruzan secciones e idiomas (IA, vivienda, clima, biotecnología, universidad, desinformación, Granada). Puedes crear los tuyos; se guardan en tu navegador. |
 | **Fuentes** | Estado de cada feed: vía usada (RSS/sitemap/portada), entradas, piezas en ventana, última pieza, errores. Sirve para revisar y mantener la lista. |
@@ -54,7 +55,9 @@ Para cada feed de `harvester/sources.yaml`, en este orden:
 3. **Portada HTML** (`type: html`): titulares en orden editorial; se usa en Público, que no tiene ni RSS ni sitemap de noticias.
 4. Si un RSS falla, **rescate automático**: busca `<link rel="alternate">` en la portada y el sitemap de noticias en `robots.txt`; si encuentra uno, lo recuerda en `status.json`.
 
-`path_sections` reparte las piezas de un feed general por secciones según la URL (p. ej. `efe.com/mundo/…` → Internacional) y, con `only_mapped: true`, descarta el resto (deportes, gente…).
+`path_sections` reparte las piezas de un feed general por secciones según la URL (p. ej. `efe.com/mundo/…` → Internacional, `efe.com/economia/…` → Economía) y, con `only_mapped: true`, descarta el resto (deportes, gente…).
+
+Las piezas que llegan sin fecha (portadas HTML, algunos sitemaps) se fechan por la primera vez que se vieron, y `news.json` guarda durante 14 días esa fecha (`seen`) para que una pieza que sigue en una portada no reaparezca como nueva.
 
 ## Cómo se agrupan los hechos
 
@@ -71,7 +74,11 @@ Si ves grupos que mezclan hechos distintos, sube el umbral (0,26–0,30); si el 
 
 ## Mantenimiento
 
-- **Añadir o quitar fuentes:** edita `harvester/sources.yaml` (cada entrada lleva `id`, `name`, `home`, `lang` y sus `feeds` con `section` y `url`). Para apagar una sin borrarla: `enabled: false`. Las desactivadas llevan anotado el motivo.
+- **Añadir o quitar fuentes:** edita `harvester/sources.yaml` (cada entrada lleva `id`, `name`, `home`, `lang` y sus `feeds` con `section` y `url`). Para apagar una sin borrarla: `enabled: false`. Las desactivadas llevan anotado el motivo. Campos opcionales:
+  - `block:` bloque de la fuente en secciones con bloques (Economía: `global`, `analisis`, `es`, `empresa`). Sin él, la fuente va al bloque de su idioma (`default_by_lang` en `config.yaml`).
+  - `window_hours:` ventana propia para medios que publican despacio (análisis, think tanks).
+  - `link_pattern:` en feeds `type: html`, expresión regular que deben cumplir los enlaces de la portada (p. ej., solo artículos de HBR).
+- **Bloques de una sección:** `section_blocks` en `config.yaml` define los bloques, sus nombres y cuántos hechos enseña cada uno (`per_block`).
 - **Ajustes:** `harvester/config.yaml` (ventanas, vida media de la relevancia, umbral, filtros de titulares comerciales, temas por defecto).
 - **Probar en local:**
   ```bash

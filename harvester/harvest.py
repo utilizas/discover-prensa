@@ -62,7 +62,7 @@ log = logging.getLogger("discover")
 HERE = Path(__file__).parent
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 "
       "DiscoverPrensa/1.0 (+https://github.com/utilizas/discover-prensa)")
-SPECIFICITY = ["ia", "ciencia", "tecnologia", "internacional", "estatal"]  # desempate de sección
+SPECIFICITY = ["ia", "ciencia", "tecnologia", "internacional", "economia", "estatal"]  # desempate de sección
 SLOW_SECTIONS = {"ia", "ciencia"}
 NOW = time.time()
 EXCLUDE = None  # se compila desde config.yaml (exclude_title_patterns)
@@ -94,8 +94,11 @@ class Fetcher:
         if self.cache:
             key = self.cache / (hashlib.sha1(url.encode()).hexdigest() + ".json")
             if key.exists():
-                d = json.loads(key.read_text())
-                return d["status"], bytes.fromhex(d["body"]), d["final"], d["err"]
+                try:
+                    d = json.loads(key.read_text())
+                    return d["status"], bytes.fromhex(d["body"]), d["final"], d["err"]
+                except Exception:
+                    pass  # escritura a medias de otro hilo: se vuelve a pedir
         headers = {"Accept": accept} if accept else {}
         try:
             r = self.sess.get(url, timeout=timeout, headers=headers)
@@ -107,7 +110,9 @@ class Fetcher:
                 msg = f"HTTP {m.group(1)} (reintentos agotados)" if m else msg
             res = (0, b"", url, msg)
         if key:
-            key.write_text(json.dumps({"status": res[0], "body": res[1].hex(), "final": res[2], "err": res[3]}))
+            tmp = key.with_suffix(f".{os.getpid()}.{id(res)}.tmp")
+            tmp.write_text(json.dumps({"status": res[0], "body": res[1].hex(), "final": res[2], "err": res[3]}))
+            tmp.replace(key)  # escritura atómica
         return res
 
 
@@ -266,8 +271,9 @@ def parse_news_sitemap(content: bytes):
     return out, []
 
 
-def parse_frontpage(content: bytes, base: str):
+def parse_frontpage(content: bytes, base: str, link_pattern: str | None = None):
     doc = lhtml.fromstring(content)
+    only = re.compile(link_pattern) if link_pattern else None
     doc.make_links_absolute(base)
     host = urlsplit(base).netloc.replace("www.", "")
     seen, out = set(), []
@@ -275,6 +281,8 @@ def parse_frontpage(content: bytes, base: str):
         t = clean_text(a.text_content())
         h = canon_url(a.get("href", ""))
         if not (30 <= len(t) <= 240) or urlsplit(h).netloc.replace("www.", "") != host or h in seen:
+            continue
+        if only and not only.search(h):
             continue
         seen.add(h)
         out.append({"url": h, "title": t, "summary": "", "ts": None, "image": None, "rank": len(out)})
@@ -336,7 +344,7 @@ def read_feed(fetcher: Fetcher, src: dict, feed: dict, prev_status: dict | None)
                         return None, err2 or f"HTTP {st2}", st2
                     its, _ = parse_news_sitemap(body2)
             elif kind == "html":
-                its = parse_frontpage(body, final or url)
+                its = parse_frontpage(body, final or url, feed.get("link_pattern"))
             else:
                 its, d = parse_rss(body, final or url)
                 if not its and d.bozo:
@@ -401,7 +409,7 @@ def build_items(sources, fetcher, cfg, prev_status_map, workers):
             ts = r["ts"]
             if ts and ts > NOW + 3600:  # relojes de feed adelantados
                 ts = NOW
-            if ts and NOW - ts > win.get(sec, 48) * 3600:
+            if ts and NOW - ts > (s.get("window_hours") or win.get(sec, 48)) * 3600:
                 continue
             title = r["title"]
             if EXCLUDE and EXCLUDE.search(title):
@@ -422,6 +430,8 @@ def build_items(sources, fetcher, cfg, prev_status_map, workers):
                           "source": s["id"], "lang": s["lang"], "sections": [sec],
                           "image": urljoin(url, r["image"]) if r["image"] else None,
                           "rank": r["rank"], "kind": s.get("kind", "news")}
+            if not ts:
+                items[iid]["undated"] = True  # portada o sitemap sin fecha: se fecha por first_seen
             kept += 1
         st["n_kept"] = kept
         statuses.append(st)
@@ -432,32 +442,64 @@ def r_is_ranked(raw) -> bool:
     return bool(raw) and raw[0].get("rank") is not None
 
 
+SEEN_DAYS = 14  # memoria de piezas sin fecha, para no darlas por nuevas si siguen en una portada
+
+
+def item_window_h(it, sources_by_id, win) -> float:
+    src = sources_by_id.get(it.get("source"), {})
+    return src.get("window_hours") or max(win.get(x, 48) for x in (it.get("sections") or ["estatal"]))
+
+
 def merge_previous(items, prev, sources_by_id, cfg):
-    """Fusiona con el estado anterior: conserva first_seen, imágenes enriquecidas y piezas que salieron del feed."""
-    if not prev or "items" not in prev:
-        return items
+    """Fusiona con el estado anterior: conserva first_seen, imágenes enriquecidas y piezas que salieron del feed.
+
+    Las piezas sin fecha (portadas HTML, algunos sitemaps) se fechan por la primera vez que se vieron;
+    `seen` recuerda esa fecha 14 días para que una pieza que sigue en portada no reaparezca como nueva.
+    """
     win = cfg["window_hours"]
     merged = dict(items)
-    for iid, old in prev["items"].items():
+    prev = prev or {}
+    prev_items = prev.get("items", {})
+    seen = {k: v for k, v in (prev.get("seen") or {}).items()
+            if (parse_iso(v) or 0) > NOW - SEEN_DAYS * 86400}
+    for iid, old in prev_items.items():
         if old.get("source") not in sources_by_id:
             continue
-        ts = parse_iso(old.get("published")) or parse_iso(old.get("first_seen"))
-        max_win = max(win.get(s, 48) for s in old.get("sections", ["estatal"]))
-        if not ts or NOW - ts > max_win * 3600:
-            continue
         new = merged.get(iid)
-        if new:
+        if new:  # sigue en su feed
             new["first_seen"] = old.get("first_seen", new["first_seen"])
             if not new["published"]:
                 new["published"] = old.get("published") or old.get("first_seen")
             new["image"] = new["image"] or old.get("image")
             new["summary"] = new["summary"] or old.get("summary", "")
             new["enriched"] = old.get("enriched", False)
-        else:
-            old = dict(old)
-            old["rank"] = None if old.get("rank") is None else old["rank"] + 10  # ya no está en portada
-            merged[iid] = old
+            if old.get("undated"):
+                new["undated"] = True
+            continue
+        ts = parse_iso(old.get("published")) or parse_iso(old.get("first_seen"))
+        if not ts or NOW - ts > item_window_h(old, sources_by_id, win) * 3600:
+            continue
+        old = dict(old)
+        old["rank"] = None if old.get("rank") is None else old["rank"] + 10  # ya no está en portada
+        merged[iid] = old
+    # pieza sin fecha que ya se vio antes (aunque saliera de la ventana): conservar su primera fecha
+    for iid, it in merged.items():
+        if it.get("undated") and iid not in prev_items and iid in seen:
+            it["first_seen"] = seen[iid]
+            it["published"] = seen[iid]
+    for iid in list(merged):  # ventana final, también para lo que llegó sin fecha
+        it = merged[iid]
+        ts = parse_iso(it.get("published")) or parse_iso(it.get("first_seen"))
+        if ts and NOW - ts > item_window_h(it, sources_by_id, win) * 3600:
+            del merged[iid]
+    for iid, it in merged.items():
+        if it.get("undated"):
+            seen[iid] = it["first_seen"]
+    merged_seen[0] = seen
     return merged
+
+
+merged_seen = [{}]  # memoria `seen` resultante, para escribirla en news.json
 
 
 # ----------------------------------------------------------------------------- agrupación
@@ -561,6 +603,18 @@ def drop_default_images(items: dict) -> int:
     return n
 
 
+def block_of(it: dict, section: str, sources_by_id: dict, cfg) -> str | None:
+    """Bloque de una pieza dentro de una sección con bloques (p. ej., Economía)."""
+    bc = (cfg.get("section_blocks") or {}).get(section)
+    if not bc:
+        return None
+    src = sources_by_id.get(it["source"], {})
+    if src.get("block"):
+        return src["block"]
+    by_lang = bc.get("default_by_lang", {})
+    return by_lang.get(it["lang"], by_lang.get("*"))
+
+
 def build_clusters(items: dict, sources_by_id: dict, cfg) -> tuple[list[dict], list[dict]]:
     news = [it for it in items.values() if it.get("kind", "news") != "preprint"]
     preprints = sorted((it for it in items.values() if it.get("kind") == "preprint"),
@@ -613,8 +667,19 @@ def build_clusters(items: dict, sources_by_id: dict, cfg) -> tuple[list[dict], l
             image = next((m["image"] for m in members if m.get("image")), None)
             summary = rep["summary"] or next((m["summary"] for m in members if m["summary"]), "")
             cid = hashlib.sha1("|".join(sorted(m["id"] for m in members)).encode()).hexdigest()[:10]
+            block = None
+            bc = (cfg.get("section_blocks") or {}).get(section)
+            if bc:  # bloque mayoritario entre los medios del hecho; empate: orden de los bloques
+                first_by_src = {}
+                for m in members:
+                    first_by_src.setdefault(m["source"], m)
+                bvotes = Counter(block_of(m, section, sources_by_id, cfg) for m in first_by_src.values())
+                order = [b["id"] for b in bc["blocks"]]
+                btop = max(bvotes.values())
+                block = min((b for b, v in bvotes.items() if v == btop),
+                            key=lambda b: order.index(b) if b in order else 99)
             clusters.append({
-                "id": cid, "lang": lang, "section": section, "score": round(score, 4),
+                "id": cid, "lang": lang, "section": section, "block": block, "score": round(score, 4),
                 "title": rep["title"], "summary": clean_text(summary, 320), "image": image,
                 "url": rep["url"], "rep": rep["id"],
                 "n_sources": len(srcs), "n_recent": len(recent_srcs), "n_items": len(members), "sources": srcs,
@@ -763,13 +828,15 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     src_public = {s["id"]: {"name": s["name"], "home": s["home"], "lang": s["lang"],
-                            "local": bool(s.get("local")), "kind": s.get("kind", "news"),
+                            "local": bool(s.get("local")), "kind": s.get("kind", "news"), "block": s.get("block"),
                             "sections": sorted({f["section"] for f in s["feeds"]}, key=SPECIFICITY.index)}
                   for s in sources}
     news = {"version": 1, "generated": gen, "timezone": cfg.get("timezone"),
             "sections": cfg["sections"], "topics": cfg.get("topics", []),
             "window_hours": cfg["window_hours"], "sources": src_public,
             "trigger_url": (cfg.get("trigger_url") or "").strip() or None,
+            "blocks": cfg.get("section_blocks") or {},
+            "seen": merged_seen[0],
             "clusters": clusters, "preprints": [p["id"] for p in preprints[:120]],
             "items": {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in items.items()}}
     (out / "news.json").write_text(json.dumps(news, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

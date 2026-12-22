@@ -6,29 +6,43 @@ timezone: Europe/Madrid
 sections:
   - {id: estatal,       label: "Estatal"}
   - {id: internacional, label: "Internacional"}
+  - {id: economia,      label: "Economía"}
   - {id: tecnologia,    label: "Tecnología"}
   - {id: ia,            label: "IA"}
   - {id: ciencia,       label: "Ciencia"}
 
 # Antigüedad máxima (horas) de una noticia para entrar en el Discover, por sección
-window_hours: {estatal: 48, internacional: 48, tecnologia: 72, ia: 168, ciencia: 168}
+window_hours: {estatal: 48, internacional: 48, economia: 48, tecnologia: 72, ia: 168, ciencia: 168}
 
 # Vida media (horas) de la relevancia según la pieza más reciente del hecho
-recency_halflife_hours: {estatal: 10, internacional: 12, tecnologia: 24, ia: 48, ciencia: 48}
+recency_halflife_hours: {estatal: 10, internacional: 12, economia: 12, tecnologia: 24, ia: 48, ciencia: 48}
 
 # Cobertura «reciente»: medios que han publicado sobre el hecho en estas últimas horas (cuenta al 100 %;
 # la cobertura más antigua cuenta al 35 %)
-fresh_hours: {estatal: 12, internacional: 12, tecnologia: 24, ia: 48, ciencia: 48}
+fresh_hours: {estatal: 12, internacional: 12, economia: 12, tecnologia: 24, ia: 48, ciencia: 48}
 
 # Un hecho que lleva en circulación más de fresh_hours pierde la mitad de su relevancia cada N horas,
 # aunque siga recibiendo piezas (evita que la portada se quede días con el mismo tema)
-story_halflife_hours: {estatal: 36, internacional: 36, tecnologia: 48, ia: 96, ciencia: 96}
+story_halflife_hours: {estatal: 36, internacional: 36, economia: 36, tecnologia: 48, ia: 96, ciencia: 96}
 
 # URL de la aplicación web de Apps Script que lanza una recolección al pulsar «Actualizar»
 # (ver README, «Botón Actualizar»). Vacía: el botón solo busca la última edición publicada.
 trigger_url: "https://script.google.com/macros/s/AKfycbyGFo1BEVIB2CUW6cS5SPwxNxwEGxastAiQaCc3D9jNWHtL5c-2QGD0Ka9Hc4HcGoVR/exec"
 
 max_items_per_feed: 40     # se toman las primeras N entradas de cada feed (orden editorial)
+
+# Secciones que se muestran en bloques temáticos en lugar de por idioma.
+# Cada fuente declara su bloque en sources.yaml (block:); si no lo declara, se usa default_by_lang.
+# La interfaz enseña per_block hechos por bloque (en filas de 3) y luego «Mostrar más».
+section_blocks:
+  economia:
+    per_block: 6
+    blocks:
+      - {id: global,   label: "Prensa económica internacional"}
+      - {id: analisis, label: "Análisis y opinión"}
+      - {id: es,       label: "Prensa económica en español"}
+      - {id: empresa,  label: "Empresa, inversión y emprendimiento"}
+    default_by_lang: {es: es, "*": global}
 
 cluster:
   threshold: 0.24          # similitud media mínima (coseno TF-IDF) para considerar dos piezas el mismo hecho
@@ -43,6 +57,8 @@ exclude_title_patterns:
   - "\\bhor[oó]scopo\\b"
   - "\\b(best|top) deals?\\b|\\bdeals? of the day\\b|\\b\\d+% off\\b"
   - "\\bloter[ií]a\\b.*\\b(comprobar|resultados?)\\b"
+  - "^acciones de .+ hoy:"
+  - "^el ticker de\\b"
 
 enrich_budget: 150         # visitas a artículos por pasada para completar imagen o entradilla (trafilatura)
 

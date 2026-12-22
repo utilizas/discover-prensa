@@ -19,6 +19,8 @@
       url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada"
     - section: ciencia
       url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada"
+    - section: economia
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada"
 - id: eldiario
   name: "elDiario.es"
   home: https://www.eldiario.es
@@ -32,6 +34,8 @@
       url: "https://www.eldiario.es/rss/tecnologia/"
     - section: ciencia
       url: "https://www.eldiario.es/rss/ciencia/"
+    - section: economia
+      url: "https://www.eldiario.es/rss/economia/"
 - id: elmundo
   name: "El Mundo"
   home: https://www.elmundo.es
@@ -43,6 +47,8 @@
       url: "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml"
     - section: ciencia
       url: "https://e00-elmundo.uecdn.es/elmundo/rss/ciencia.xml"
+    - section: economia
+      url: "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml"
 - id: abc
   name: "ABC"
   home: https://www.abc.es
@@ -56,6 +62,8 @@
       url: "https://www.abc.es/rss/2.0/tecnologia/"
     - section: ciencia
       url: "https://www.abc.es/rss/2.0/ciencia/"
+    - section: economia
+      url: "https://www.abc.es/rss/2.0/economia/"
 - id: lavanguardia
   name: "La Vanguardia"
   home: https://www.lavanguardia.com
@@ -69,6 +77,8 @@
       url: "https://www.lavanguardia.com/rss/tecnologia.xml"
     - section: ciencia
       url: "https://www.lavanguardia.com/rss/ciencia.xml"
+    - section: economia
+      url: "https://www.lavanguardia.com/rss/economia.xml"
 - id: elperiodico
   name: "El Periódico"
   home: https://www.elperiodico.com
@@ -78,6 +88,8 @@
       url: "https://www.elperiodico.com/es/rss/politica/rss.xml"
     - section: internacional
       url: "https://www.elperiodico.com/es/rss/internacional/rss.xml"
+    - section: economia
+      url: "https://www.elperiodico.com/es/rss/economia/rss.xml"
 - id: publico
   name: "Público"
   home: https://www.publico.es
@@ -86,7 +98,7 @@
     - section: estatal
       url: "https://www.publico.es/"
       type: html
-      path_sections: {"politica": "estatal", "sociedad": "estatal", "internacional": "internacional", "ciencias": "ciencia", "tecnologia": "tecnologia", "economia": "estatal"}
+      path_sections: {"politica": "estatal", "sociedad": "estatal", "internacional": "internacional", "ciencias": "ciencia", "tecnologia": "tecnologia", "economia": "economia"}
       only_mapped: true
 - id: infolibre
   name: "infoLibre"
@@ -106,6 +118,10 @@
       url: "https://rss.elconfidencial.com/mundo/"
     - section: tecnologia
       url: "https://rss.elconfidencial.com/tecnologia/"
+    - section: economia
+      url: "https://rss.elconfidencial.com/economia/"
+    - section: economia
+      url: "https://rss.elconfidencial.com/mercados/"
 - id: 20minutos
   name: "20 Minutos"
   home: https://www.20minutos.es
@@ -117,6 +133,8 @@
       url: "https://www.20minutos.es/rss/internacional/"
     - section: tecnologia
       url: "https://www.20minutos.es/rss/tecnologia/"
+    - section: economia
+      url: "https://www.20minutos.es/rss/economia/"
 - id: elespanol
   name: "El Español"
   home: https://www.elespanol.com
@@ -131,7 +149,7 @@
   feeds:
     - section: estatal
       url: "https://www.larazon.es/?outputType=xml"
-      path_sections: {"espana": "estatal", "internacional": "internacional", "tecnologia": "tecnologia", "ciencia": "ciencia"}
+      path_sections: {"espana": "estatal", "internacional": "internacional", "economia": "economia", "tecnologia": "tecnologia", "ciencia": "ciencia"}
       only_mapped: true
 - id: vozgalicia
   name: "La Voz de Galicia"
@@ -209,6 +227,8 @@
       url: "https://www.europapress.es/rss/rss.aspx?ch=00066"
     - section: internacional
       url: "https://www.europapress.es/rss/rss.aspx?ch=00069"
+    - section: economia
+      url: "https://www.europapress.es/rss/rss.aspx?ch=00136"
 - id: efe
   name: "Agencia EFE"
   home: https://efe.com
@@ -217,7 +237,7 @@
     - section: estatal
       url: "https://efe.com/news-sitemap.xml"
       type: sitemap
-      path_sections: {"espana": "estatal", "politica": "estatal", "mundo": "internacional", "ciencia-y-tecnologia": "tecnologia", "ciencia": "ciencia", "efe-ia": "ia", "sociedad": "estatal", "economia": "estatal"}
+      path_sections: {"espana": "estatal", "politica": "estatal", "mundo": "internacional", "ciencia-y-tecnologia": "tecnologia", "ciencia": "ciencia", "efe-ia": "ia", "sociedad": "estatal", "economia": "economia"}
       only_mapped: true
 - id: elindependiente
   name: "El Independiente"
@@ -274,6 +294,8 @@
       url: "https://feeds.bbci.co.uk/news/technology/rss.xml"
     - section: ciencia
       url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+    - section: economia
+      url: "https://feeds.bbci.co.uk/news/business/rss.xml"
 - id: nyt
   name: "The New York Times"
   home: https://www.nytimes.com
@@ -285,6 +307,10 @@
       url: "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
     - section: ciencia
       url: "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml"
+    - section: economia
+      url: "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml"
+    - section: economia
+      url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
 - id: wapo
   name: "The Washington Post"
   home: https://www.washingtonpost.com
@@ -315,6 +341,10 @@
   feeds:
     - section: internacional
       url: "https://www.economist.com/international/rss.xml"
+    - section: economia
+      url: "https://www.economist.com/finance-and-economics/rss.xml"
+    - section: economia
+      url: "https://www.economist.com/business/rss.xml"
 - id: foreignaffairs
   name: "Foreign Affairs"
   home: https://www.foreignaffairs.com
@@ -336,6 +366,12 @@
   feeds:
     - section: internacional
       url: "https://www.ft.com/world?format=rss"
+    - section: economia
+      url: "https://www.ft.com/global-economy?format=rss"
+    - section: economia
+      url: "https://www.ft.com/markets?format=rss"
+    - section: economia
+      url: "https://www.ft.com/companies?format=rss"
 - id: independent
   name: "The Independent"
   home: https://www.independent.co.uk
@@ -389,6 +425,8 @@
       url: "https://www.lemonde.fr/pixels/rss_full.xml"
     - section: ciencia
       url: "https://www.lemonde.fr/sciences/rss_full.xml"
+    - section: economia
+      url: "https://www.lemonde.fr/economie/rss_full.xml"
 - id: liberation
   name: "Libération"
   home: https://www.liberation.fr
@@ -424,6 +462,8 @@
       url: "https://www.spiegel.de/netzwelt/index.rss"
     - section: ciencia
       url: "https://www.spiegel.de/wissenschaft/index.rss"
+    - section: economia
+      url: "https://www.spiegel.de/wirtschaft/index.rss"
 - id: faz
   name: "Frankfurter Allgemeine"
   home: https://www.faz.net
@@ -765,3 +805,285 @@
   feeds:
     - section: ciencia
       url: "https://connect.medrxiv.org/medrxiv_xml/all"
+
+# ======================================================================
+# ECONOMÍA — fuentes propias de la sección, en cuatro bloques (block):
+#   global   Prensa económica internacional
+#   analisis Análisis y opinión (publican despacio: ventana de 7 días)
+#   es       Prensa económica en español
+#   empresa  Empresa, inversión y emprendimiento
+# Los medios generalistas con feed de economía (El País, ABC, BBC, NYT…) entran
+# en el bloque de su idioma: «es» si es español, «global» si no.
+# ======================================================================
+- id: wsj
+  name: "The Wall Street Journal"
+  home: https://www.wsj.com
+  lang: en
+  block: global
+  feeds:
+    - section: economia
+      url: "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed"
+    - section: economia
+      url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"
+- id: bloomberg
+  name: "Bloomberg"
+  home: https://www.bloomberg.com/europe
+  lang: en
+  block: global
+  feeds:
+    - section: economia
+      url: "https://feeds.bloomberg.com/economics/news.rss"
+    - section: economia
+      url: "https://feeds.bloomberg.com/markets/news.rss"
+- id: hbr
+  name: "Harvard Business Review"
+  home: https://hbr.org
+  lang: en
+  block: global
+  window_hours: 120   # artículos de fondo, sin fecha en portada
+  feeds:
+    - section: economia
+      url: "https://hbr.org/"
+      type: html
+      link_pattern: "^https://hbr\\.org/20\\d\\d/\\d\\d/"
+      # ya no publica RSS: se lee la portada
+- id: handelsblatt
+  name: "Handelsblatt"
+  home: https://www.handelsblatt.com
+  lang: de
+  block: global
+  feeds:
+    - section: economia
+      url: "https://www.handelsblatt.com/contentexport/feed/finanzen"
+    - section: economia
+      url: "https://www.handelsblatt.com/contentexport/feed/unternehmen"
+- id: nikkeiasia
+  name: "Nikkei Asia"
+  home: https://asia.nikkei.com
+  lang: en
+  block: global
+  feeds:
+    - section: economia
+      url: "https://asia.nikkei.com/rss/feed/nar"
+      path_sections: {"business": "economia", "economy": "economia", "markets": "economia"}
+      only_mapped: true
+      # edición en inglés de nikkei.com (la japonesa no se puede agrupar); solo empresa, economía y mercados
+- id: voxeu
+  name: "VoxEU (CEPR)"
+  home: https://cepr.org/voxeu
+  lang: en
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://cepr.org/rss/vox-content"
+- id: projectsyndicate
+  name: "Project Syndicate"
+  home: https://www.project-syndicate.org
+  lang: en
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.project-syndicate.org/rss"
+- id: ftalphaville
+  name: "FT Alphaville"
+  home: https://www.ft.com/alphaville
+  lang: en
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.ft.com/alphaville?format=rss"
+- id: elcano
+  name: "Real Instituto Elcano"
+  home: https://www.realinstitutoelcano.org
+  lang: es
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.realinstitutoelcano.org/feed/"
+- id: fedea
+  name: "Fedea Blogs (economía)"
+  home: https://www.fedeablogs.net/economia
+  lang: es
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.fedeablogs.net/economia/feed/"
+      # no verificado: el entorno de pruebas no pudo abrir su certificado
+- id: ieb
+  name: "IEB (publicaciones)"
+  home: https://www.ieb.es/publicaciones
+  lang: es
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.ieb.es/feed/"
+- id: economistasgr
+  name: "Colegio de Economistas de Granada"
+  home: https://www.economistasdegranada.es
+  lang: es
+  local: true      # Granada
+  block: analisis
+  window_hours: 168
+  feeds:
+    - section: economia
+      url: "https://www.economistasdegranada.es/feed/"
+      # no verificado desde el entorno de pruebas; el rescate automático buscará alternativa
+- id: nadaesgratis
+  name: "Nada es Gratis"
+  home: https://nadaesgratis.es
+  lang: es
+  block: analisis
+  enabled: false    # El blog cerró el 27-03-2026 («El fin. Y algún nuevo comienzo.»)
+  feeds:
+    - section: economia
+      url: "https://nadaesgratis.es/feed"
+- id: cincodias
+  name: "Cinco Días"
+  home: https://cincodias.elpais.com
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada"
+- id: expansion
+  name: "Expansión"
+  home: https://www.expansion.com
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://e00-expansion.uecdn.es/rss/economia.xml"
+    - section: economia
+      url: "https://e00-expansion.uecdn.es/rss/mercados.xml"
+    - section: economia
+      url: "https://e00-expansion.uecdn.es/rss/empresas.xml"
+- id: eleconomista
+  name: "El Economista"
+  home: https://www.eleconomista.es
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://www.eleconomista.es/rss/rss-economia.php"
+      # rechaza conexiones desde servidores (HTTP 403); si sale en rojo en Fuentes, desactívala
+    - section: economia
+      url: "https://www.eleconomista.es/rss/rss-mercados.php"
+- id: df
+  name: "Diario Financiero (Chile)"
+  home: https://www.df.cl
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://www.df.cl/noticias/site/list/port/rss.xml"
+      path_sections: {"empresas": "economia", "economia-y-politica": "economia", "mercados": "economia"}
+      only_mapped: true
+- id: portafolio
+  name: "Portafolio (Colombia)"
+  home: https://www.portafolio.co
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://www.portafolio.co/rss/economia"
+- id: eleconomistamx
+  name: "El Economista (México)"
+  home: https://www.eleconomista.com.mx
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://www.eleconomista.com.mx/rss/ultimas-noticias"
+      path_sections: {"economia": "economia", "empresas": "economia", "mercados": "economia", "finanzaspersonales": "economia", "sectorfinanciero": "economia", "finanzas": "economia"}
+      only_mapped: true
+- id: empresaexterior
+  name: "Empresa Exterior"
+  home: https://www.empresaexterior.com
+  lang: es
+  block: es
+  feeds:
+    - section: economia
+      url: "https://www.empresaexterior.com/rss/"
+- id: americaeconomia
+  name: "América Economía"
+  home: https://www.americaeconomia.com
+  lang: es
+  block: es
+  enabled: false    # El dominio ya no es un medio: su portada muestra anuncios ajenos (dominio reaprovechado)
+  feeds:
+    - section: economia
+      url: "https://www.americaeconomia.com/"
+      type: html
+- id: businessinsider
+  name: "Business Insider España"
+  home: https://www.businessinsider.es
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.businessinsider.es/rss"
+      path_sections: {"economia": "economia", "mercados": "economia", "empresas": "economia", "finanzas": "economia", "trabajo": "economia", "inmobiliario": "economia", "emprendedores": "economia"}
+      only_mapped: true
+- id: invertia
+  name: "Invertia (El Español)"
+  home: https://www.elespanol.com/invertia/
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.elespanol.com/rss/invertia/"
+- id: estrategias
+  name: "Estrategias de Inversión"
+  home: https://www.estrategiasdeinversion.com
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.estrategiasdeinversion.com/feed/"
+- id: emprendedores
+  name: "Emprendedores"
+  home: https://www.emprendedores.es
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.emprendedores.es/feed/"
+      # rechaza conexiones desde servidores (HTTP 403); si sale en rojo en Fuentes, desactívala
+- id: entrepreneur
+  name: "Entrepreneur en Español"
+  home: https://www.entrepreneur.com/es
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.entrepreneur.com/es/feed"
+- id: capitalmadrid
+  name: "Capital Madrid"
+  home: https://www.capitalmadrid.com
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.capitalmadrid.com/rss/"
+- id: dirigentes
+  name: "Dirigentes Digital"
+  home: https://www.dirigentesdigital.com
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.dirigentesdigital.com/rss"
+- id: diarioabierto
+  name: "Diario Abierto"
+  home: https://www.diarioabierto.es
+  lang: es
+  block: empresa
+  feeds:
+    - section: economia
+      url: "https://www.diarioabierto.es/feed"

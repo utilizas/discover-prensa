@@ -109,6 +109,10 @@ main{padding-bottom:80px}
 
 /* ------- tarjetas ------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(290px*var(--fs))),1fr));gap:26px 24px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid.g3{grid-template-columns:minmax(0,1fr)}}
+.blk{color:var(--ink-3);font-size:calc(12px*var(--fs));margin-left:6px;white-space:nowrap}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;box-shadow:var(--shadow);
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s;animation:rise .5s both;cursor:pointer}
 .card:hover{transform:translateY(-3px);border-color:var(--ink-3)}
@@ -367,15 +371,15 @@ function barcode(c){
   const ref = reference(c), on = new Set(c.sources);
   return `<div class="barcode" title="Cobertura: ${on.size} de ${ref.length} medios en ${esc(LANGS[c.lang]||c.lang)} (${esc(secLabel(c.section))})">${ref.map(s=>`<i class="${on.has(s)?"on":""}"></i>`).join("")}</div>`;
 }
-function kicker(c, withSec=true){
-  return `<div class="kicker">${withSec?`<span class="sec">${esc(secLabel(c.section))}</span>`:""}<span class="lang">${esc(c.lang.toUpperCase())}</span>${isNew(c)?`<span class="new">Nuevo</span>`:""}${c.keywords?.[0]?`<span>${esc(c.keywords.slice(0,2).join(" · "))}</span>`:""}</div>`;
+function kicker(c, withSec=true, label=null){
+  return `<div class="kicker">${label?`<span class="sec">${esc(label)}</span>`:withSec?`<span class="sec">${esc(secLabel(c.section))}</span>`:""}<span class="lang">${esc(c.lang.toUpperCase())}</span>${isNew(c)?`<span class="new">Nuevo</span>`:""}${c.keywords?.[0]?`<span>${esc(c.keywords.slice(0,2).join(" · "))}</span>`:""}</div>`;
 }
-function card(c, i=0, withSec=true){
+function card(c, i=0, withSec=true, label=null){
   const n = c.n_sources;
   return `<article class="card ${n<2?"single":""}" data-c="${esc(c.id)}" style="animation-delay:${Math.min(i,12)*35}ms">
     ${media(c)}
     <div class="body">
-      ${kicker(c, withSec)}
+      ${kicker(c, withSec, label)}
       <h3><a href="#c-${esc(c.id)}">${esc(c.title)}</a></h3>
       ${c.summary?`<p class="dek">${esc(c.summary)}</p>`:""}
       <div class="meta">${favs(c)}<span class="n">${n>1?`${n} medios`:esc(SRC(c.sources[0]).name)}</span><span class="ago">${esc(ago(c.updated))}</span></div>
@@ -406,6 +410,44 @@ function langChips(list){
 function subbar(chipsHtml){
   return `<div class="subbar">${chipsHtml}<label class="toggle"><input type="checkbox" id="multi" ${st.multi?"checked":""}> Solo hechos con varios medios</label></div>`;
 }
+function blockLabel(sec, sourceId){        // etiqueta del bloque al que pertenece un medio en una sección con bloques
+  const bc = st.data.blocks?.[sec]; if (!bc) return "";
+  const src = SRC(sourceId), by = bc.default_by_lang || {};
+  const id = src.block || by[src.lang] || by["*"];
+  return (bc.blocks.find(b=>b.id===id) || {}).label || "";
+}
+function pickDiverse(list, n, maxPerSource=2){  // los mejores n, con como mucho dos hechos del mismo medio principal
+  const out = [], per = {};
+  for (const c of list){
+    const s = c.sources[0];
+    if ((per[s]||0) < maxPerSource){ out.push(c); per[s] = (per[s]||0) + 1; if (out.length === n) return out; }
+  }
+  for (const c of list){ if (!out.includes(c)) out.push(c); if (out.length === n) break; }  // si no hay variedad suficiente
+  return out;
+}
+function blockedSection(sec, list, bc){
+  const per = bc.per_block || 6, labels = Object.fromEntries(bc.blocks.map(b=>[b.id, b.label]));
+  const top = list.find(c=>c.n_sources>=2) || list[0];
+  const shown = new Set([top.id]);
+  let html = hero(top);
+  for (const b of bc.blocks){
+    const pool = list.filter(c=>c.block===b.id && !shown.has(c.id));
+    if (!pool.length) continue;
+    const pick = pickDiverse(pool, per);
+    pick.forEach(c=>shown.add(c.id));
+    html += `<section class="block"><div class="block-h"><h2>${esc(b.label)}<small>${fmtN(pool.length)} hechos</small></h2></div>
+      <div class="grid g3">${pick.map((c,i)=>card(c,i,false)).join("")}</div></section>`;
+  }
+  const rest = list.filter(c=>!shown.has(c.id)), key = "more|"+sec, n = Math.min(st.shown[key] || 0, rest.length);
+  if (rest.length){
+    html += `<section class="block more-block">`;
+    if (n) html += `<div class="block-h"><h2>Más titulares<small>${fmtN(rest.length)} hechos, por relevancia</small></h2></div>
+      <div class="grid g3">${rest.slice(0,n).map((c,i)=>card(c,i,false,labels[c.block])).join("")}</div>`;
+    if (rest.length > n) html += `<button class="loadmore" data-more="${esc(key)}" data-step="12">${n ? "Mostrar más" : "Mostrar más titulares"} · quedan ${fmtN(rest.length-n)}</button>`;
+    html += `</section>`;
+  }
+  return html;
+}
 function gridPaged(key, list, withSec=true){
   const n = st.shown[key] || PAGE;
   const html = list.slice(0,n).map((c,i)=>card(c,i,withSec)).join("");
@@ -421,7 +463,7 @@ function viewPortada(){
   const top = all.find(c=>c.n_sources>=3) || all[0];
   let html = top ? hero(top) : "";
   for (const s of d.sections){
-    const list = all.filter(c=>c.section===s.id && c!==top).slice(0, s.id==="estatal"||s.id==="internacional" ? 6 : 3);
+    const list = all.filter(c=>c.section===s.id && c!==top).slice(0, ["estatal","internacional","economia"].includes(s.id) ? 6 : 3);
     if (!list.length) continue;
     html += `<section class="block"><div class="block-h"><h2>${esc(s.label)}</h2><a class="more" href="#s-${esc(s.id)}">Toda la sección →</a></div>
       <div class="grid">${list.map((c,i)=>card(c,i,false)).join("")}</div></section>`;
@@ -435,6 +477,8 @@ function viewSection(sec){
   let html = subbar(chips);
   if (st.lang !== "all") list = list.filter(c=>c.lang===st.lang);
   if (!list.length) return html + `<p class="empty">No hay hechos que coincidan.</p>`;
+  const bc = d.blocks?.[sec];
+  if (bc && st.lang === "all") return html + blockedSection(sec, list, bc);
   if (st.lang === "all" && langs.length > 1){
     const order = langs.slice().sort((a,b)=> (a==="es"?-1:b==="es"?1:0) || list.filter(c=>c.lang===b).length - list.filter(c=>c.lang===a).length);
     const first = list.filter(c=>c.lang===order[0]);
@@ -499,7 +543,7 @@ async function viewFuentes(){
     const cls = !f.ok ? "bad" : (stale||empty) ? "warn" : "ok";
     const why = !f.ok ? esc(f.error||"error") : empty ? "nada en la ventana" : stale ? "feed poco activo" : (f.note?esc(f.note):"");
     const m = {rss:"RSS",sitemap:"Sitemap",html:"Portada"}[f.method]||f.method;
-    body += `<tr><td><span class="dotst ${cls}"></span><a href="${esc(safeUrl(SRC(f.source).home))}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a></td>
+    body += `<tr><td><span class="dotst ${cls}"></span><a href="${esc(safeUrl(SRC(f.source).home))}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>${st.data.blocks?.[f.section] ? `<span class="blk">· ${esc(blockLabel(f.section, f.source))}</span>` : ""}</td>
       <td>${esc((f.lang||"").toUpperCase())}</td><td><span class="method" title="${esc(f.used_url||f.url)}">${esc(m)}</span></td>
       <td class="num">${f.ok?fmtN(f.n_entries||0):"—"}</td><td class="num">${f.ok?fmtN(f.n_kept||0):"—"}</td>
       <td class="num hide-s">${f.newest_age_h!=null?esc(f.newest_age_h<1?"<1 h":Math.round(f.newest_age_h)+" h"):"—"}</td>
@@ -643,7 +687,12 @@ document.addEventListener("click", e=>{
   if (del){ e.stopPropagation(); st.userTopics = st.userTopics.filter(x=>x.id!==del.dataset.deltopic); store.set("topics", st.userTopics); st.topic=null; render(); return; }
   const lang = t.closest("[data-lang]"); if (lang){ st.lang = lang.dataset.lang; render(); return; }
   const jump = t.closest("[data-lang-jump]"); if (jump){ e.preventDefault(); st.lang = jump.dataset.langJump; render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
-  const more = t.closest("[data-more]"); if (more){ const k=more.dataset.more; st.shown[k]=(st.shown[k]||PAGE)+PAGE; render(); return; }
+  const more = t.closest("[data-more]");
+  if (more){
+    const k = more.dataset.more, step = +more.dataset.step || 0;
+    st.shown[k] = step ? (st.shown[k]||0) + step : (st.shown[k]||PAGE) + PAGE;
+    render(); return;
+  }
   const tp = t.closest("[data-topic]"); if (tp){ location.hash = "#temas-"+tp.dataset.topic; return; }
   const kw = t.closest("[data-kw]"); if (kw){ $("#q").value = kw.dataset.kw; setQuery(kw.dataset.kw); closeDrawer(); return; }
   if (t.id==="addTopic"){ $("#tform").classList.add("open"); $("#tform [name=label]").focus(); return; }
